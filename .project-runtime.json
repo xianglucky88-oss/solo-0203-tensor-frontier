@@ -1,0 +1,52 @@
+{
+  "project_shape": "library",
+  "language": "Python",
+  "runtime": "Python 3.11.2",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q tensorfrontier",
+  "workflow_checks": [
+    {
+      "workflow_id": "compile",
+      "command": "python3 -m tensorfrontier.demo compile"
+    },
+    {
+      "workflow_id": "plan",
+      "command": "python3 -m tensorfrontier.demo plan"
+    },
+    {
+      "workflow_id": "execute",
+      "command": "python3 -m tensorfrontier.demo execute"
+    },
+    {
+      "workflow_id": "output",
+      "command": "python3 -m tensorfrontier.demo output"
+    },
+    {
+      "workflow_id": "replay",
+      "command": "python3 -m tensorfrontier.demo replay"
+    },
+    {
+      "workflow_id": "audit",
+      "command": "python3 -m tensorfrontier.demo audit"
+    },
+    {
+      "workflow_id": "lifetime",
+      "command": "python3 -m tensorfrontier.demo lifetime"
+    },
+    {
+      "workflow_id": "hyperedge",
+      "command": "python3 -m tensorfrontier.demo hyperedge"
+    },
+    {
+      "workflow_id": "axis_validation",
+      "command": "python3 -m tensorfrontier.demo axis_validation"
+    },
+    {
+      "workflow_id": "pass_through",
+      "command": "python3 -m tensorfrontier.demo pass_through"
+    }
+  ]
+}

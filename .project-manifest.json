@@ -1,0 +1,507 @@
+{
+  "name": "solo-0203-tensor-frontier",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "__init__",
+      "path": "tensorfrontier/__init__.py",
+      "responsibility": "Labeled dense tensor networks with exact binary-plan frontier search.",
+      "entries": [
+        "Tensor",
+        "compile",
+        "bind",
+        "run",
+        "sum_product"
+      ]
+    },
+    {
+      "id": "audit",
+      "path": "tensorfrontier/audit.py",
+      "responsibility": "Check both numeric output and resource claims against independent accounts.",
+      "entries": [
+        "verify"
+      ]
+    },
+    {
+      "id": "binding",
+      "path": "tensorfrontier/binding.py",
+      "responsibility": "Identify network structure independently of its numerical payload.",
+      "entries": [
+        "signature"
+      ]
+    },
+    {
+      "id": "boundary",
+      "path": "tensorfrontier/boundary.py",
+      "responsibility": "Keep internal labels until all incident operands have been consumed.",
+      "entries": [
+        "axes_for"
+      ]
+    },
+    {
+      "id": "candidate",
+      "path": "tensorfrontier/candidate.py",
+      "responsibility": "Represent the immutable execution tree and summarized costs.",
+      "entries": [
+        "Plan"
+      ]
+    },
+    {
+      "id": "coordinates",
+      "path": "tensorfrontier/coordinates.py",
+      "responsibility": "Enumerate the Cartesian product for a declared axis order.",
+      "entries": [
+        "indices"
+      ]
+    },
+    {
+      "id": "cost",
+      "path": "tensorfrontier/cost.py",
+      "responsibility": "Instantiate a binary candidate and its argument-order-dependent metric.",
+      "entries": [
+        "contract"
+      ]
+    },
+    {
+      "id": "demo",
+      "path": "tensorfrontier/demo.py",
+      "responsibility": "Validate a multiway hyperedge, budget accounting and checked plan reuse.",
+      "entries": [
+        "example",
+        "main"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "path": "tensorfrontier/dimensions.py",
+      "responsibility": "Unify shapes into a canonical global label-to-dimension table.",
+      "entries": [
+        "collect"
+      ]
+    },
+    {
+      "id": "evaluate",
+      "path": "tensorfrontier/evaluate.py",
+      "responsibility": "Construct a result through the public network-to-execution path.",
+      "entries": [
+        "sum_product"
+      ]
+    },
+    {
+      "id": "execute",
+      "path": "tensorfrontier/execute.py",
+      "responsibility": "Run the postorder schedule and retain only live temporary values.",
+      "entries": [
+        "run"
+      ]
+    },
+    {
+      "id": "frontier",
+      "path": "tensorfrontier/frontier.py",
+      "responsibility": "Discard dominated subplans whose held result has the same label scope.",
+      "entries": [
+        "nondominated"
+      ]
+    },
+    {
+      "id": "incidents",
+      "path": "tensorfrontier/incidents.py",
+      "responsibility": "Index the incident operand subset of every tensor label.",
+      "entries": [
+        "incidence"
+      ]
+    },
+    {
+      "id": "kernel",
+      "path": "tensorfrontier/kernel.py",
+      "responsibility": "Materialize a binary or unary contraction in its requested output order.",
+      "entries": [
+        "contract"
+      ]
+    },
+    {
+      "id": "ledger",
+      "path": "tensorfrontier/ledger.py",
+      "responsibility": "Recompute resource peak and detect malformed allocation logs.",
+      "entries": [
+        "replay"
+      ]
+    },
+    {
+      "id": "masks",
+      "path": "tensorfrontier/masks.py",
+      "responsibility": "Enumerate disjoint, unordered nonempty binary cuts of a subset.",
+      "entries": [
+        "partitions"
+      ]
+    },
+    {
+      "id": "metering",
+      "path": "tensorfrontier/metering.py",
+      "responsibility": "Track live temporary buffers separately from externally owned input slots.",
+      "entries": [
+        "Meter"
+      ]
+    },
+    {
+      "id": "metric",
+      "path": "tensorfrontier/metric.py",
+      "responsibility": "Measure contraction work and peak slots for a specific serial child order.",
+      "entries": [
+        "joined"
+      ]
+    },
+    {
+      "id": "network",
+      "path": "tensorfrontier/network.py",
+      "responsibility": "Compile operand geometry into an immutable labeled tensor network.",
+      "entries": [
+        "Network",
+        "compile"
+      ]
+    },
+    {
+      "id": "offset",
+      "path": "tensorfrontier/offset.py",
+      "responsibility": "Translate a global coordinate map to an operand's row-major position.",
+      "entries": [
+        "position"
+      ]
+    },
+    {
+      "id": "output",
+      "path": "tensorfrontier/output.py",
+      "responsibility": "Validate the user-specified observable order of output labels.",
+      "entries": [
+        "validate"
+      ]
+    },
+    {
+      "id": "planner",
+      "path": "tensorfrontier/planner.py",
+      "responsibility": "Search an exact Pareto frontier over binary contraction trees.",
+      "entries": [
+        "optimize"
+      ]
+    },
+    {
+      "id": "reference",
+      "path": "tensorfrontier/reference.py",
+      "responsibility": "Contract all labels at once as an independent numeric oracle.",
+      "entries": [
+        "evaluate"
+      ]
+    },
+    {
+      "id": "reorder",
+      "path": "tensorfrontier/reorder.py",
+      "responsibility": "Permute an already materialized tensor without changing coordinate values.",
+      "entries": [
+        "permute"
+      ]
+    },
+    {
+      "id": "report",
+      "path": "tensorfrontier/report.py",
+      "responsibility": "Publish the tensor and resource ledger as separate immutable values.",
+      "entries": [
+        "Result"
+      ]
+    },
+    {
+      "id": "runtime",
+      "path": "tensorfrontier/runtime.py",
+      "responsibility": "Carry a validated plan with a stable external shape binding.",
+      "entries": [
+        "Executable",
+        "bind",
+        "validate"
+      ]
+    },
+    {
+      "id": "schedule",
+      "path": "tensorfrontier/schedule.py",
+      "responsibility": "Flatten the ordered tree to an auditable postorder operation sequence.",
+      "entries": [
+        "operations"
+      ]
+    },
+    {
+      "id": "select",
+      "path": "tensorfrontier/select.py",
+      "responsibility": "Select the cheapest feasible plan under a caller's slot budget.",
+      "entries": [
+        "CapacityError",
+        "choose"
+      ]
+    },
+    {
+      "id": "strides",
+      "path": "tensorfrontier/strides.py",
+      "responsibility": "Build row-major strides from trailing dimension products.",
+      "entries": [
+        "row_major"
+      ]
+    },
+    {
+      "id": "tensor",
+      "path": "tensorfrontier/tensor.py",
+      "responsibility": "Store one immutable dense labeled operand and its physical indexing geometry.",
+      "entries": [
+        "Tensor"
+      ]
+    },
+    {
+      "id": "unary",
+      "path": "tensorfrontier/unary.py",
+      "responsibility": "Account for reducing or permuting a single input.",
+      "entries": [
+        "plan"
+      ]
+    },
+    {
+      "id": "validate",
+      "path": "tensorfrontier/validate.py",
+      "responsibility": "Recompute structural and numeric plan invariants before execution.",
+      "entries": [
+        "require"
+      ]
+    },
+    {
+      "id": "volume",
+      "path": "tensorfrontier/volume.py",
+      "responsibility": "Calculate scalar slot volume including scalar intermediates.",
+      "entries": [
+        "slots"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "compile",
+      "name": "编译轴几何",
+      "entry": "tensorfrontier.network:compile",
+      "success": "共享轴按正确的子集归属界定何时可消去",
+      "failure": "不合法的输出轴或尺寸冲突拒绝",
+      "verification": "python3 -m tensorfrontier.demo compile",
+      "module_ids": [
+        "tensor",
+        "network",
+        "masks",
+        "boundary",
+        "incidents"
+      ],
+      "steps": [
+        "Store one immutable dense labeled operand and its physical indexing geometry.",
+        "Compile operand geometry into an immutable labeled tensor network.",
+        "Enumerate disjoint, unordered nonempty binary cuts of a subset.",
+        "Keep internal labels until all incident operands have been consumed.",
+        "Index the incident operand subset of every tensor label."
+      ]
+    },
+    {
+      "id": "plan",
+      "name": "查询精确二叉收缩的边界",
+      "entry": "tensorfrontier.planner:optimize",
+      "success": "搜索驻留峰值与算术工作量的非支配计划",
+      "failure": "预算不足返回可达的最低峰值",
+      "verification": "python3 -m tensorfrontier.demo plan",
+      "module_ids": [
+        "frontier",
+        "candidate",
+        "planner",
+        "metric",
+        "schedule"
+      ],
+      "steps": [
+        "Discard dominated subplans whose held result has the same label scope.",
+        "Represent the immutable execution tree and summarized costs.",
+        "Search an exact Pareto frontier over binary contraction trees.",
+        "Measure contraction work and peak slots for a specific serial child order.",
+        "Flatten the ordered tree to an auditable postorder operation sequence."
+      ]
+    },
+    {
+      "id": "execute",
+      "name": "有预算的收缩执行",
+      "entry": "tensorfrontier.execute:run",
+      "success": "二叉树结果与直接求值一致且临时容量不越界",
+      "failure": "不合法计划或分配导致拒绝",
+      "verification": "python3 -m tensorfrontier.demo execute",
+      "module_ids": [
+        "execute",
+        "kernel",
+        "metering",
+        "runtime",
+        "binding"
+      ],
+      "steps": [
+        "Run the postorder schedule and retain only live temporary values.",
+        "Materialize a binary or unary contraction in its requested output order.",
+        "Track live temporary buffers separately from externally owned input slots.",
+        "Carry a validated plan with a stable external shape binding.",
+        "Identify network structure independently of its numerical payload."
+      ]
+    },
+    {
+      "id": "output",
+      "name": "输出明示轴顺序",
+      "entry": "tensorfrontier.evaluate:sum_product",
+      "success": "结果按指定轴排列并支持全量求和得标量",
+      "failure": "轴序错误会改变坐标与值的对应关系",
+      "verification": "python3 -m tensorfrontier.demo output",
+      "module_ids": [
+        "output",
+        "tensor",
+        "reorder",
+        "coordinates",
+        "reference"
+      ],
+      "steps": [
+        "Validate the user-specified observable order of output labels.",
+        "Store one immutable dense labeled operand and its physical indexing geometry.",
+        "Permute an already materialized tensor without changing coordinate values.",
+        "Enumerate the Cartesian product for a declared axis order.",
+        "Contract all labels at once as an independent numeric oracle."
+      ]
+    },
+    {
+      "id": "replay",
+      "name": "几何绑定与计划复用",
+      "entry": "tensorfrontier.runtime:bind",
+      "success": "相同几何可换数据后重用计划",
+      "failure": "伪造计划成本被执行器拒绝",
+      "verification": "python3 -m tensorfrontier.demo replay",
+      "module_ids": [
+        "binding",
+        "audit",
+        "schedule",
+        "metering",
+        "runtime"
+      ],
+      "steps": [
+        "Identify network structure independently of its numerical payload.",
+        "Check both numeric output and resource claims against independent accounts.",
+        "Flatten the ordered tree to an auditable postorder operation sequence.",
+        "Track live temporary buffers separately from externally owned input slots.",
+        "Carry a validated plan with a stable external shape binding."
+      ]
+    },
+    {
+      "id": "audit",
+      "name": "双账本核验",
+      "entry": "tensorfrontier.audit:verify",
+      "success": "独立收缩检查值且日志回放检查逻辑峰值",
+      "failure": "值或资源记录任一不一致即核验失败",
+      "verification": "python3 -m tensorfrontier.demo audit",
+      "module_ids": [
+        "audit",
+        "reference",
+        "evaluate",
+        "metric",
+        "report"
+      ],
+      "steps": [
+        "Check both numeric output and resource claims against independent accounts.",
+        "Contract all labels at once as an independent numeric oracle.",
+        "Construct a result through the public network-to-execution path.",
+        "Measure contraction work and peak slots for a specific serial child order.",
+        "Publish the tensor and resource ledger as separate immutable values."
+      ]
+    },
+    {
+      "id": "lifetime",
+      "name": "回放临时槽的占用",
+      "entry": "tensorfrontier.ledger:replay",
+      "success": "末尾仅有输出缓存且峰值从日志重建",
+      "failure": "损坏的驻留总数被拒绝",
+      "verification": "python3 -m tensorfrontier.demo lifetime",
+      "module_ids": [
+        "ledger",
+        "metering",
+        "execute",
+        "report"
+      ],
+      "steps": [
+        "Recompute resource peak and detect malformed allocation logs.",
+        "Track live temporary buffers separately from externally owned input slots.",
+        "Run the postorder schedule and retain only live temporary values.",
+        "Publish the tensor and resource ledger as separate immutable values."
+      ]
+    },
+    {
+      "id": "hyperedge",
+      "name": "追踪高阶共享轴",
+      "entry": "tensorfrontier.incidents:incidence",
+      "success": "某共享轴仍在未读入的操作数时保留其变元",
+      "failure": "提前求和会丢失共同乘积",
+      "verification": "python3 -m tensorfrontier.demo hyperedge",
+      "module_ids": [
+        "incidents",
+        "boundary",
+        "schedule",
+        "planner"
+      ],
+      "steps": [
+        "Index the incident operand subset of every tensor label.",
+        "Keep internal labels until all incident operands have been consumed.",
+        "Flatten the ordered tree to an auditable postorder operation sequence.",
+        "Search an exact Pareto frontier over binary contraction trees."
+      ]
+    },
+    {
+      "id": "axis_validation",
+      "name": "验证命名轴合同",
+      "entry": "tensorfrontier.network:compile",
+      "success": "同名轴尺寸统一且输出轴存在",
+      "failure": "尺寸冲突和未知轴立即拒绝",
+      "verification": "python3 -m tensorfrontier.demo axis_validation",
+      "module_ids": [
+        "network",
+        "dimensions",
+        "output",
+        "tensor"
+      ],
+      "steps": [
+        "Compile operand geometry into an immutable labeled tensor network.",
+        "Unify shapes into a canonical global label-to-dimension table.",
+        "Validate the user-specified observable order of output labels.",
+        "Store one immutable dense labeled operand and its physical indexing geometry."
+      ]
+    },
+    {
+      "id": "pass_through",
+      "name": "一元计划的分配决策",
+      "entry": "tensorfrontier.unary:plan",
+      "success": "透传复用外部输入而转置按实际槽数计费",
+      "failure": "转置预算不足不能分配输出",
+      "verification": "python3 -m tensorfrontier.demo pass_through",
+      "module_ids": [
+        "unary",
+        "execute",
+        "reorder",
+        "select"
+      ],
+      "steps": [
+        "Account for reducing or permuting a single input.",
+        "Run the postorder schedule and retain only live temporary values.",
+        "Permute an already materialized tensor without changing coordinate values.",
+        "Select the cheapest feasible plan under a caller's slot budget."
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "编译轴几何",
+      "查询精确二叉收缩的边界",
+      "有预算的收缩执行",
+      "输出明示轴顺序",
+      "几何绑定与计划复用",
+      "双账本核验",
+      "回放临时槽的占用",
+      "追踪高阶共享轴",
+      "验证命名轴合同",
+      "一元计划的分配决策"
+    ]
+  }
+}
