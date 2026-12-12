@@ -274,6 +274,96 @@
       "entries": [
         "slots"
       ]
+    },
+    {
+      "id": "exact",
+      "path": "tensorfrontier/exact.py",
+      "responsibility": "Carry exact dyadic partial sums outside the binary64 range.",
+      "entries": [
+        "Exact",
+        "ExactTensor",
+        "contract"
+      ]
+    },
+    {
+      "id": "order",
+      "path": "tensorfrontier/order.py",
+      "responsibility": "Describe a batch's segment partitions, input versions and end budgets.",
+      "entries": [
+        "Source",
+        "Segment",
+        "Sample",
+        "End",
+        "Order"
+      ]
+    },
+    {
+      "id": "receipt",
+      "path": "tensorfrontier/receipt.py",
+      "responsibility": "Bind one end's segment reading to the order and journal its temporaries.",
+      "entries": [
+        "Receipt",
+        "Readout",
+        "replay_journal"
+      ]
+    },
+    {
+      "id": "accounting",
+      "path": "tensorfrontier/accounting.py",
+      "responsibility": "Derive each end's temporary extents, lifetimes and peak from order geometry.",
+      "entries": [
+        "job_plan",
+        "end_account",
+        "order_accounts"
+      ]
+    },
+    {
+      "id": "endpoint",
+      "path": "tensorfrontier/endpoint.py",
+      "responsibility": "Run one end's segments from its grants and emit receipts.",
+      "entries": [
+        "run_endpoint",
+        "EndpointError"
+      ]
+    },
+    {
+      "id": "receiver",
+      "path": "tensorfrontier/receiver.py",
+      "responsibility": "Reconstruct a batch from order and receipts and verify resources offline.",
+      "entries": [
+        "deliver",
+        "Delivery",
+        "ReceiptRejected"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "path": "tensorfrontier/acceptance.py",
+      "responsibility": "Compare delivered readings with an exact centralized contraction.",
+      "entries": [
+        "reference_reading",
+        "compare",
+        "verify_batch"
+      ]
+    },
+    {
+      "id": "accept",
+      "path": "tensorfrontier/accept.py",
+      "responsibility": "Exercise required batches under two partitions and both arrival orders.",
+      "entries": [
+        "cases",
+        "run_case",
+        "main"
+      ]
+    },
+    {
+      "id": "resource",
+      "path": "tensorfrontier/resource.py",
+      "responsibility": "Render a delivery and each end's offline resource account.",
+      "entries": [
+        "end_reports",
+        "summary"
+      ]
     }
   ],
   "workflows": [
@@ -488,6 +578,70 @@
         "Permute an already materialized tensor without changing coordinate values.",
         "Select the cheapest feasible plan under a caller's slot budget."
       ]
+    },
+    {
+      "id": "segmented",
+      "name": "两端分段交付",
+      "entry": "tensorfrontier.receiver:deliver",
+      "success": "凭工单与回执按指定轴顺序交付每个样本",
+      "failure": "缺件或记录不符时拒绝该批",
+      "verification": "python3 -m tensorfrontier.demo segmented",
+      "module_ids": [
+        "order",
+        "receipt",
+        "endpoint",
+        "accounting",
+        "receiver",
+        "acceptance",
+        "accept"
+      ],
+      "steps": [
+        "Describe a batch's segment partitions, input versions and end budgets.",
+        "Run one end's segments from its grants and emit receipts.",
+        "Reconstruct a batch from order and receipts and verify resources offline.",
+        "Compare delivered readings with an exact centralized contraction."
+      ]
+    },
+    {
+      "id": "receipts",
+      "name": "回执去重与额度",
+      "entry": "tensorfrontier.receiver:deliver",
+      "success": "相同回执只计一次且缺件指出未覆盖区段",
+      "failure": "超额或记录不符不得标为成功",
+      "verification": "python3 -m tensorfrontier.demo receipts",
+      "module_ids": [
+        "receipt",
+        "receiver",
+        "endpoint",
+        "accounting"
+      ],
+      "steps": [
+        "Bind one end's segment reading to the order and journal its temporaries.",
+        "Derive each end's temporary extents, lifetimes and peak from order geometry.",
+        "Reconstruct a batch from order and receipts and verify resources offline."
+      ]
+    },
+    {
+      "id": "accept",
+      "name": "必交付工单验收",
+      "entry": "tensorfrontier.accept:run_case",
+      "success": "两种合法分区与两种到达顺序下均完整交付并同时通过数值与两端峰值核对",
+      "failure": "任一必交付批次缺件、数值不符或任一端超额即验收失败",
+      "verification": "python3 -m tensorfrontier.accept",
+      "module_ids": [
+        "accept",
+        "receiver",
+        "acceptance",
+        "accounting",
+        "order",
+        "endpoint"
+      ],
+      "steps": [
+        "Exercise required batches under two partitions and both arrival orders.",
+        "Reconstruct a batch from order and receipts and verify resources offline.",
+        "Compare delivered readings with an exact centralized contraction.",
+        "Derive each end's temporary extents, lifetimes and peak from order geometry."
+      ]
     }
   ],
   "complexity": {
@@ -501,7 +655,9 @@
       "回放临时槽的占用",
       "追踪高阶共享轴",
       "验证命名轴合同",
-      "一元计划的分配决策"
+      "一元计划的分配决策",
+      "两端分段交付",
+      "回执去重与额度"
     ]
   }
 }

@@ -47,6 +47,18 @@
     {
       "workflow_id": "pass_through",
       "command": "python3 -m tensorfrontier.demo pass_through"
+    },
+    {
+      "workflow_id": "segmented",
+      "command": "python3 -m tensorfrontier.demo segmented"
+    },
+    {
+      "workflow_id": "receipts",
+      "command": "python3 -m tensorfrontier.demo receipts"
+    },
+    {
+      "workflow_id": "accept",
+      "command": "python3 -m tensorfrontier.accept"
     }
   ]
 }

@@ -103,11 +103,91 @@ def main(flow):
         assert run(transpose, bind(transpose, 6)).tensor == permute(
             operands[0], ("k", "a")
         )
+    elif flow == "segmented":
+        _segmented()
+        return
+    elif flow == "receipts":
+        _receipts()
+        return
     else:
         raise ValueError(flow)
     print(
         f"{flow} PASS (temporary peak {result.temporary_peak} slots, work {result.work})"
     )
+
+
+def _segmented():
+    """Deliver a batch from two ends and verify it offline."""
+    from .accept import cancellation_case, run_case
+    from .receiver import deliver
+    from .endpoint import run_endpoint
+    from .resource import summary
+
+    case = cancellation_case()
+    outcomes = run_case(case)
+    assert all(ok and numeric and resources for _, _, ok, numeric, resources, _ in outcomes)
+
+    order = case.orders[0]
+    delivery = deliver(
+        order,
+        run_endpoint(order, "west", case.payload(order, "west")).receipts
+        + run_endpoint(order, "east", case.payload(order, "east")).receipts,
+    )
+    text = summary(delivery)
+    assert "delivered" in text and "end west" in text and "end east" in text
+    print("segmented PASS")
+
+
+def _receipts():
+    """Refuse an incomplete or inconsistent batch, accept a clean resubmission."""
+    from .accept import out_of_range_case
+    from .endpoint import run_endpoint
+    from .receiver import UNCOVERED, deliver
+
+    case = out_of_range_case()
+    order = case.orders[0]
+    west = run_endpoint(order, "west", case.payload(order, "west"))
+    east = run_endpoint(order, "east", case.payload(order, "east"))
+
+    clean = deliver(order, west.receipts + east.receipts)
+    assert clean.ok
+    resent = deliver(order, west.receipts + west.receipts + east.receipts)
+    assert resent.ok and len(resent.duplicates) == len(west.receipts)
+
+    missing = deliver(order, west.receipts)
+    assert not missing.ok and UNCOVERED in missing.codes()
+
+    tight = type(order)(
+        order.batch,
+        order.samples,
+        tuple(
+            type(end)(end.name, end.segments, end.grants, 1) for end in order.ends
+        ),
+    )
+    from .endpoint import EndpointError
+
+    try:
+        run_endpoint(tight, "west", case.payload(tight, "west"))
+    except EndpointError:
+        pass
+    else:
+        raise AssertionError("an over-budget end was allowed to run")
+
+    # A receipt survives the wire and rejects tampering via its digest.
+    from .receipt import Receipt
+
+    original = west.receipts[0]
+    restored = Receipt.decode(original.encode())
+    assert restored == original
+    forged = original.encode()
+    forged["peak"] += 1
+    try:
+        Receipt.decode(forged)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a forged receipt was accepted")
+    print("receipts PASS")
 
 
 if __name__ == "__main__":
