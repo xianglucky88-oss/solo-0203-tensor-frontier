@@ -6,7 +6,7 @@
 
 ## 核心实体
 
-稠密操作数、命名轴、轴关联集合、子网、收缩节点、Pareto 前沿、可执行计划、临时驻留记录、输出张量。
+稠密操作数、命名轴、轴关联集合、子网、收缩节点、Pareto 前沿、可执行计划、临时驻留记录、输出张量、交接件。
 
 ## 工作流合同
 
@@ -22,6 +22,9 @@
 | `tensorfrontier.incidents:incidence` | 某共享轴仍在未读入的操作数时保留其变元 | 提前求和会丢失共同乘积 |
 | `tensorfrontier.network:compile` | 同名轴尺寸统一且输出轴存在 | 尺寸冲突和未知轴立即拒绝 |
 | `tensorfrontier.unary:plan` | 透传复用外部输入而转置按实际槽数计费 | 转置预算不足不能分配输出 |
+| `tensorfrontier.kernel:contract` | 中间结果以精确缩放整数表示，越界步骤不丢失可表示终值 | 终值本身不可表示时拒绝交付 |
+| `tensorfrontier.handover:handover` | 指定算子完成后打包驻留中间结果、账本与输入版次 | 非计划算子的指定步骤被拒绝 |
+| `tensorfrontier.handover:resume` | 核对字节限额、版次与缺件后沿原计划接续，不重复已完成步骤 | 超限额、缺件、版次不一致分别拒绝 |
 
 ## 模块职责
 
@@ -39,6 +42,7 @@
 | `tensorfrontier/evaluate.py` | Construct a result through the public network-to-execution path. | `sum_product` |
 | `tensorfrontier/execute.py` | Run the postorder schedule and retain only live temporary values. | `run` |
 | `tensorfrontier/frontier.py` | Discard dominated subplans whose held result has the same label scope. | `nondominated` |
+| `tensorfrontier/handover.py` | Checkpoint live state after a designated operator for an independent receiver. | `Handover`, `handover`, `resume` |
 | `tensorfrontier/incidents.py` | Index the incident operand subset of every tensor label. | `incidence` |
 | `tensorfrontier/kernel.py` | Materialize a binary or unary contraction in its requested output order. | `contract` |
 | `tensorfrontier/ledger.py` | Recompute resource peak and detect malformed allocation logs. | `replay` |
@@ -53,6 +57,7 @@
 | `tensorfrontier/reorder.py` | Permute an already materialized tensor without changing coordinate values. | `permute` |
 | `tensorfrontier/report.py` | Publish the tensor and resource ledger as separate immutable values. | `Result` |
 | `tensorfrontier/runtime.py` | Carry a validated plan with a stable external shape binding. | `Executable`, `bind`, `validate` |
+| `tensorfrontier/scaled.py` | Carry exact values as integer mantissas scaled by powers of two. | `Scaled`, `ScaledTensor` |
 | `tensorfrontier/schedule.py` | Flatten the ordered tree to an auditable postorder operation sequence. | `operations` |
 | `tensorfrontier/select.py` | Select the cheapest feasible plan under a caller's slot budget. | `CapacityError`, `choose` |
 | `tensorfrontier/strides.py` | Build row-major strides from trailing dimension products. | `row_major` |

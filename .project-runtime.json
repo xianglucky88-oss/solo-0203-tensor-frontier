@@ -47,6 +47,14 @@
     {
       "workflow_id": "pass_through",
       "command": "python3 -m tensorfrontier.demo pass_through"
+    },
+    {
+      "workflow_id": "extreme",
+      "command": "python3 -m tensorfrontier.demo extreme"
+    },
+    {
+      "workflow_id": "handover",
+      "command": "python3 -m tensorfrontier.demo handover"
     }
   ]
 }
