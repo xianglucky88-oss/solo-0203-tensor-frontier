@@ -1,0 +1,334 @@
+{
+  "work_order_id": "WO-TF-20261212-01",
+  "verdict": "DELIVER",
+  "verdict_zh": "交付合格布置",
+  "decision_basis": "at least one arrangement has a terminal qualified receipt with certified error intervals supporting every coordinate limit",
+  "deliverable_arrangements": [
+    "ALLOC_ALPHA_FP16"
+  ],
+  "receipts": {
+    "ALLOC_ALPHA_FP16": {
+      "status": "qualified",
+      "reason": "resident bytes within quota and every certified error interval upper bound is within its coordinate limit",
+      "byte_peak": 20,
+      "quota": 32,
+      "capacity_ok": true,
+      "coordinates": [
+        {
+          "index": 0,
+          "coord": {
+            "b": 0,
+            "a": 0
+          },
+          "reference": -21,
+          "readback": {
+            "num": -21,
+            "den": 1,
+            "decimal": -21.0
+          },
+          "actual_abs_error": {
+            "num": 0,
+            "den": 1,
+            "decimal": 0.0
+          },
+          "interval": {
+            "lo": {
+              "num": 0,
+              "den": 1,
+              "decimal": 0.0
+            },
+            "hi": {
+              "num": 29,
+              "den": 1024,
+              "decimal": 0.0283203125
+            }
+          },
+          "interval_decimal": [
+            0.0,
+            0.0283203125
+          ],
+          "tol": 1.0,
+          "covers": true,
+          "interval_supports": true
+        },
+        {
+          "index": 1,
+          "coord": {
+            "b": 0,
+            "a": 1
+          },
+          "reference": 12,
+          "readback": {
+            "num": 12,
+            "den": 1,
+            "decimal": 12.0
+          },
+          "actual_abs_error": {
+            "num": 0,
+            "den": 1,
+            "decimal": 0.0
+          },
+          "interval": {
+            "lo": {
+              "num": 0,
+              "den": 1,
+              "decimal": 0.0
+            },
+            "hi": {
+              "num": 3,
+              "den": 128,
+              "decimal": 0.0234375
+            }
+          },
+          "interval_decimal": [
+            0.0,
+            0.0234375
+          ],
+          "tol": 1.0,
+          "covers": true,
+          "interval_supports": true
+        },
+        {
+          "index": 2,
+          "coord": {
+            "b": 1,
+            "a": 0
+          },
+          "reference": -26,
+          "readback": {
+            "num": -26,
+            "den": 1,
+            "decimal": -26.0
+          },
+          "actual_abs_error": {
+            "num": 0,
+            "den": 1,
+            "decimal": 0.0
+          },
+          "interval": {
+            "lo": {
+              "num": 0,
+              "den": 1,
+              "decimal": 0.0
+            },
+            "hi": {
+              "num": 17,
+              "den": 512,
+              "decimal": 0.033203125
+            }
+          },
+          "interval_decimal": [
+            0.0,
+            0.033203125
+          ],
+          "tol": 1.0,
+          "covers": true,
+          "interval_supports": true
+        },
+        {
+          "index": 3,
+          "coord": {
+            "b": 1,
+            "a": 1
+          },
+          "reference": 12,
+          "readback": {
+            "num": 12,
+            "den": 1,
+            "decimal": 12.0
+          },
+          "actual_abs_error": {
+            "num": 0,
+            "den": 1,
+            "decimal": 0.0
+          },
+          "interval": {
+            "lo": {
+              "num": 0,
+              "den": 1,
+              "decimal": 0.0
+            },
+            "hi": {
+              "num": 1,
+              "den": 32,
+              "decimal": 0.03125
+            }
+          },
+          "interval_decimal": [
+            0.0,
+            0.03125
+          ],
+          "tol": 1.0,
+          "covers": true,
+          "interval_supports": true
+        }
+      ]
+    },
+    "ALLOC_BETA_FP32": {
+      "status": "capacity_exceeded",
+      "reason": "byte peak 40 B (format fp32_rne, 4 B/elem, logical peak 10 slots) exceeds arrangement quota 32 B at journal event 3",
+      "byte_peak": 40,
+      "quota": 32,
+      "capacity_ok": false,
+      "coordinates": [
+        {
+          "index": 0,
+          "coord": {
+            "b": 0,
+            "a": 0
+          },
+          "reference": -21,
+          "readback": {
+            "num": -21,
+            "den": 1,
+            "decimal": -21.0
+          },
+          "actual_abs_error": {
+            "num": 0,
+            "den": 1,
+            "decimal": 0.0
+          },
+          "interval": {
+            "lo": {
+              "num": 0,
+              "den": 1,
+              "decimal": 0.0
+            },
+            "hi": {
+              "num": 29,
+              "den": 8388608,
+              "decimal": 3.4570693969726562e-06
+            }
+          },
+          "interval_decimal": [
+            0.0,
+            3.4570693969726562e-06
+          ],
+          "tol": 1.0,
+          "covers": true,
+          "interval_supports": true
+        },
+        {
+          "index": 1,
+          "coord": {
+            "b": 0,
+            "a": 1
+          },
+          "reference": 12,
+          "readback": {
+            "num": 12,
+            "den": 1,
+            "decimal": 12.0
+          },
+          "actual_abs_error": {
+            "num": 0,
+            "den": 1,
+            "decimal": 0.0
+          },
+          "interval": {
+            "lo": {
+              "num": 0,
+              "den": 1,
+              "decimal": 0.0
+            },
+            "hi": {
+              "num": 3,
+              "den": 1048576,
+              "decimal": 2.86102294921875e-06
+            }
+          },
+          "interval_decimal": [
+            0.0,
+            2.86102294921875e-06
+          ],
+          "tol": 1.0,
+          "covers": true,
+          "interval_supports": true
+        },
+        {
+          "index": 2,
+          "coord": {
+            "b": 1,
+            "a": 0
+          },
+          "reference": -26,
+          "readback": {
+            "num": -26,
+            "den": 1,
+            "decimal": -26.0
+          },
+          "actual_abs_error": {
+            "num": 0,
+            "den": 1,
+            "decimal": 0.0
+          },
+          "interval": {
+            "lo": {
+              "num": 0,
+              "den": 1,
+              "decimal": 0.0
+            },
+            "hi": {
+              "num": 17,
+              "den": 4194304,
+              "decimal": 4.0531158447265625e-06
+            }
+          },
+          "interval_decimal": [
+            0.0,
+            4.0531158447265625e-06
+          ],
+          "tol": 1.0,
+          "covers": true,
+          "interval_supports": true
+        },
+        {
+          "index": 3,
+          "coord": {
+            "b": 1,
+            "a": 1
+          },
+          "reference": 12,
+          "readback": {
+            "num": 12,
+            "den": 1,
+            "decimal": 12.0
+          },
+          "actual_abs_error": {
+            "num": 0,
+            "den": 1,
+            "decimal": 0.0
+          },
+          "interval": {
+            "lo": {
+              "num": 0,
+              "den": 1,
+              "decimal": 0.0
+            },
+            "hi": {
+              "num": 1,
+              "den": 262144,
+              "decimal": 3.814697265625e-06
+            }
+          },
+          "interval_decimal": [
+            0.0,
+            3.814697265625e-06
+          ],
+          "tol": 1.0,
+          "covers": true,
+          "interval_supports": true
+        }
+      ]
+    }
+  },
+  "cutoff": {
+    "stop_signal_id": "STOP-LOCAL-RUN-COMPLETE",
+    "received_receipt_ids": [
+      "ALLOC_ALPHA_FP16",
+      "ALLOC_BETA_FP32"
+    ],
+    "note": "local certification run completed; all terminal receipts written before adjudication"
+  },
+  "pending": []
+}

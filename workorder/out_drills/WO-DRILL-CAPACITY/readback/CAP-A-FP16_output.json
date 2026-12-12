@@ -1,0 +1,77 @@
+{
+  "format": "tf-handoff/1",
+  "kind": "output",
+  "work_order_id": "WO-DRILL-CAPACITY",
+  "arrangement_id": "CAP-A-FP16",
+  "device_id": "DEV-ALPHA",
+  "node_mask": 15,
+  "node_axes": [
+    "b",
+    "a"
+  ],
+  "shape": [
+    2,
+    2
+  ],
+  "storage_format": "fp16_rne",
+  "rounding_rule": "IEEE-754 binary16 storage; round to nearest, ties to even on save/readback",
+  "bytes_per_element": 2,
+  "values": [
+    {
+      "index": 0,
+      "coordinate": {
+        "b": 0,
+        "a": 0
+      },
+      "bits_hex": "0xcd40",
+      "stored_exact": {
+        "num": -21,
+        "den": 1,
+        "decimal": -21.0
+      },
+      "stored_decimal": -21.0
+    },
+    {
+      "index": 1,
+      "coordinate": {
+        "b": 0,
+        "a": 1
+      },
+      "bits_hex": "0x4a00",
+      "stored_exact": {
+        "num": 12,
+        "den": 1,
+        "decimal": 12.0
+      },
+      "stored_decimal": 12.0
+    },
+    {
+      "index": 2,
+      "coordinate": {
+        "b": 1,
+        "a": 0
+      },
+      "bits_hex": "0xce80",
+      "stored_exact": {
+        "num": -26,
+        "den": 1,
+        "decimal": -26.0
+      },
+      "stored_decimal": -26.0
+    },
+    {
+      "index": 3,
+      "coordinate": {
+        "b": 1,
+        "a": 1
+      },
+      "bits_hex": "0x4a00",
+      "stored_exact": {
+        "num": 12,
+        "den": 1,
+        "decimal": 12.0
+      },
+      "stored_decimal": 12.0
+    }
+  ]
+}

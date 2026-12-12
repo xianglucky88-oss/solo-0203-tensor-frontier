@@ -1,0 +1,32 @@
+{
+  "arrangement_order": [
+    "PREC-A-E4M3",
+    "PREC-B-S8G2"
+  ],
+  "receipts_received": [
+    "PREC-A-E4M3",
+    "PREC-B-S8G2"
+  ],
+  "receipts_pending": [],
+  "qualified_arrangements": [],
+  "capacity_exceeded_arrangements": [],
+  "precision_exceeded_fitting_arrangements": [
+    "PREC-A-E4M3",
+    "PREC-B-S8G2"
+  ],
+  "fitting_arrangements": [
+    "PREC-A-E4M3",
+    "PREC-B-S8G2"
+  ],
+  "cutoff": {
+    "stop_signal_id": "BUNDLE-WO-DRILL-PRECISION",
+    "received_receipt_ids": [
+      "PREC-A-E4M3",
+      "PREC-B-S8G2"
+    ],
+    "note": "bundle drill run complete"
+  },
+  "verdict": "PRECISION_INSUFFICIENT",
+  "verdict_zh": "精度不足",
+  "decision_basis": "at least one arrangement fits the byte quota, but every fitting arrangement was verified (interval upper bound) beyond its per-coordinate absolute error limit"
+}

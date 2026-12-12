@@ -1,0 +1,33 @@
+{
+  "schema": "tf-workorder/1",
+  "work_order_id": "WO-DRILL-CAPACITY",
+  "title": "分支演练：所有布置均核实超出驻留字节额度 -> 容量不足",
+  "execution_model": "与主工单相同：精确收缩 + 格式公开舍入 + tf-handoff/1 保存读回 + 有理区间认证。",
+  "network": {
+    "record_source": "tensorfrontier.demo.example",
+    "output_axes": ["b", "a"],
+    "inputs": [
+      {"id": "IN-A", "axes": ["a", "k"], "shape": [2, 3], "values": [1, 0, 2, 4, 1, -1]},
+      {"id": "IN-B", "axes": ["k", "b"], "shape": [3, 2], "values": [1, 2, 3, 4, 5, 6]},
+      {"id": "IN-C", "axes": ["k", "p"], "shape": [3, 2], "values": [0, 1, 1, 0, 0, 2]},
+      {"id": "IN-D", "axes": ["p"], "shape": [2], "values": [2, -1]}
+    ]
+  },
+  "coordinates": [
+    {"index": 0, "coord": {"b": 0, "a": 0}},
+    {"index": 1, "coord": {"b": 0, "a": 1}},
+    {"index": 2, "coord": {"b": 1, "a": 0}},
+    {"index": 3, "coord": {"b": 1, "a": 1}}
+  ],
+  "reference_exact": [-21, 12, -26, 12],
+  "abs_tol_by_coordinate": [1.0, 1.0, 1.0, 1.0],
+  "resident_byte_quota": 10,
+  "devices": [
+    {"device_id": "DEV-ALPHA", "name": "甲设备", "available_formats": ["fp16_rne"]},
+    {"device_id": "DEV-BETA", "name": "乙设备", "available_formats": ["fp32_rne"]}
+  ],
+  "arrangements": [
+    {"arrangement_id": "CAP-A-FP16", "device_id": "DEV-ALPHA", "format_id": "fp16_rne", "format_bytes": 2, "plan_id": "canonical", "byte_quota": 10},
+    {"arrangement_id": "CAP-B-FP32", "device_id": "DEV-BETA", "format_id": "fp32_rne", "format_bytes": 4, "plan_id": "canonical", "byte_quota": 24}
+  ]
+}

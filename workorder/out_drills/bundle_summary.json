@@ -1,0 +1,29 @@
+[
+  {
+    "work_order_id": "WO-DRILL-CAPACITY",
+    "verdict": "CAPACITY_INSUFFICIENT",
+    "verdict_zh": "容量不足",
+    "arrangements": {
+      "CAP-A-FP16": "capacity_exceeded",
+      "CAP-B-FP32": "capacity_exceeded"
+    }
+  },
+  {
+    "work_order_id": "WO-DRILL-PRECISION",
+    "verdict": "PRECISION_INSUFFICIENT",
+    "verdict_zh": "精度不足",
+    "arrangements": {
+      "PREC-A-E4M3": "precision_exceeded",
+      "PREC-B-S8G2": "precision_exceeded"
+    }
+  },
+  {
+    "work_order_id": "WO-DRILL-BOTH-QUALIFIED",
+    "verdict": "DELIVER",
+    "verdict_zh": "交付合格布置",
+    "arrangements": {
+      "BOTH-A-FP16": "qualified",
+      "BOTH-B-FP32": "qualified"
+    }
+  }
+]

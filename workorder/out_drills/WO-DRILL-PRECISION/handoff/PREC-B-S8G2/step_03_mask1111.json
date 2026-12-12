@@ -1,0 +1,77 @@
+{
+  "format": "tf-handoff/1",
+  "kind": "output",
+  "work_order_id": "WO-DRILL-PRECISION",
+  "arrangement_id": "PREC-B-S8G2",
+  "device_id": "DEV-COARSE-S8G2",
+  "node_mask": 15,
+  "node_axes": [
+    "b",
+    "a"
+  ],
+  "shape": [
+    2,
+    2
+  ],
+  "storage_format": "q8_s2_away",
+  "rounding_rule": "signed 8-bit fixed grid, stored value = code*2; nearest grid, ties away from zero",
+  "bytes_per_element": 1,
+  "values": [
+    {
+      "index": 0,
+      "coordinate": {
+        "b": 0,
+        "a": 0
+      },
+      "bits_hex": "0xf5",
+      "stored_exact": {
+        "num": -22,
+        "den": 1,
+        "decimal": -22.0
+      },
+      "stored_decimal": -22.0
+    },
+    {
+      "index": 1,
+      "coordinate": {
+        "b": 0,
+        "a": 1
+      },
+      "bits_hex": "0x04",
+      "stored_exact": {
+        "num": 8,
+        "den": 1,
+        "decimal": 8.0
+      },
+      "stored_decimal": 8.0
+    },
+    {
+      "index": 2,
+      "coordinate": {
+        "b": 1,
+        "a": 0
+      },
+      "bits_hex": "0xf2",
+      "stored_exact": {
+        "num": -28,
+        "den": 1,
+        "decimal": -28.0
+      },
+      "stored_decimal": -28.0
+    },
+    {
+      "index": 3,
+      "coordinate": {
+        "b": 1,
+        "a": 1
+      },
+      "bits_hex": "0x02",
+      "stored_exact": {
+        "num": 4,
+        "den": 1,
+        "decimal": 4.0
+      },
+      "stored_decimal": 4.0
+    }
+  ]
+}

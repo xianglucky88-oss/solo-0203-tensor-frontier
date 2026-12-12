@@ -1,0 +1,35 @@
+{
+  "arrangement_order": [
+    "ALLOC_ALPHA_FP16",
+    "ALLOC_BETA_FP32"
+  ],
+  "receipts_received": [
+    "ALLOC_ALPHA_FP16",
+    "ALLOC_BETA_FP32"
+  ],
+  "receipts_pending": [],
+  "qualified_arrangements": [
+    "ALLOC_ALPHA_FP16"
+  ],
+  "capacity_exceeded_arrangements": [
+    "ALLOC_BETA_FP32"
+  ],
+  "precision_exceeded_fitting_arrangements": [],
+  "fitting_arrangements": [
+    "ALLOC_ALPHA_FP16"
+  ],
+  "cutoff": {
+    "stop_signal_id": "STOP-LOCAL-RUN-COMPLETE",
+    "received_receipt_ids": [
+      "ALLOC_ALPHA_FP16",
+      "ALLOC_BETA_FP32"
+    ],
+    "note": "local certification run completed; all terminal receipts written before adjudication"
+  },
+  "verdict": "DELIVER",
+  "verdict_zh": "交付合格布置",
+  "deliverable_arrangements": [
+    "ALLOC_ALPHA_FP16"
+  ],
+  "decision_basis": "at least one arrangement has a terminal qualified receipt with certified error intervals supporting every coordinate limit"
+}

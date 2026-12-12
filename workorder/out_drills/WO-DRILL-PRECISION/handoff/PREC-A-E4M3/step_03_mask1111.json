@@ -1,0 +1,77 @@
+{
+  "format": "tf-handoff/1",
+  "kind": "output",
+  "work_order_id": "WO-DRILL-PRECISION",
+  "arrangement_id": "PREC-A-E4M3",
+  "device_id": "DEV-COARSE-E4M3",
+  "node_mask": 15,
+  "node_axes": [
+    "b",
+    "a"
+  ],
+  "shape": [
+    2,
+    2
+  ],
+  "storage_format": "fp8_e4m3_rne",
+  "rounding_rule": "OCP-style FP8 E4M3 finite grid (bias 7); round to nearest, ties to even",
+  "bytes_per_element": 1,
+  "values": [
+    {
+      "index": 0,
+      "coordinate": {
+        "b": 0,
+        "a": 0
+      },
+      "bits_hex": "0xda",
+      "stored_exact": {
+        "num": -20,
+        "den": 1,
+        "decimal": -20.0
+      },
+      "stored_decimal": -20.0
+    },
+    {
+      "index": 1,
+      "coordinate": {
+        "b": 0,
+        "a": 1
+      },
+      "bits_hex": "0x54",
+      "stored_exact": {
+        "num": 12,
+        "den": 1,
+        "decimal": 12.0
+      },
+      "stored_decimal": 12.0
+    },
+    {
+      "index": 2,
+      "coordinate": {
+        "b": 1,
+        "a": 0
+      },
+      "bits_hex": "0xdd",
+      "stored_exact": {
+        "num": -26,
+        "den": 1,
+        "decimal": -26.0
+      },
+      "stored_decimal": -26.0
+    },
+    {
+      "index": 3,
+      "coordinate": {
+        "b": 1,
+        "a": 1
+      },
+      "bits_hex": "0x54",
+      "stored_exact": {
+        "num": 12,
+        "den": 1,
+        "decimal": 12.0
+      },
+      "stored_decimal": 12.0
+    }
+  ]
+}

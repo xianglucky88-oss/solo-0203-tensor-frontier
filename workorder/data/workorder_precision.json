@@ -1,0 +1,33 @@
+{
+  "schema": "tf-workorder/1",
+  "work_order_id": "WO-DRILL-PRECISION",
+  "title": "分支演练：能放入的布置全部核实超出误差上限 -> 精度不足",
+  "execution_model": "与主工单相同：精确收缩 + 格式公开舍入 + tf-handoff/1 保存读回 + 有理区间认证。粗格式在该小网上产生可复现的非零舍入误差。",
+  "network": {
+    "record_source": "tensorfrontier.demo.example",
+    "output_axes": ["b", "a"],
+    "inputs": [
+      {"id": "IN-A", "axes": ["a", "k"], "shape": [2, 3], "values": [1, 0, 2, 4, 1, -1]},
+      {"id": "IN-B", "axes": ["k", "b"], "shape": [3, 2], "values": [1, 2, 3, 4, 5, 6]},
+      {"id": "IN-C", "axes": ["k", "p"], "shape": [3, 2], "values": [0, 1, 1, 0, 0, 2]},
+      {"id": "IN-D", "axes": ["p"], "shape": [2], "values": [2, -1]}
+    ]
+  },
+  "coordinates": [
+    {"index": 0, "coord": {"b": 0, "a": 0}},
+    {"index": 1, "coord": {"b": 0, "a": 1}},
+    {"index": 2, "coord": {"b": 1, "a": 0}},
+    {"index": 3, "coord": {"b": 1, "a": 1}}
+  ],
+  "reference_exact": [-21, 12, -26, 12],
+  "abs_tol_by_coordinate": [0.5, 0.5, 0.5, 0.5],
+  "resident_byte_quota": 16,
+  "devices": [
+    {"device_id": "DEV-COARSE-E4M3", "name": "粗精度设备 E4M3", "available_formats": ["fp8_e4m3_rne"]},
+    {"device_id": "DEV-COARSE-S8G2", "name": "粗精度设备 S8 网格 2", "available_formats": ["q8_s2_away"]}
+  ],
+  "arrangements": [
+    {"arrangement_id": "PREC-A-E4M3", "device_id": "DEV-COARSE-E4M3", "format_id": "fp8_e4m3_rne", "format_bytes": 1, "plan_id": "canonical", "byte_quota": 16},
+    {"arrangement_id": "PREC-B-S8G2", "device_id": "DEV-COARSE-S8G2", "format_id": "q8_s2_away", "format_bytes": 1, "plan_id": "canonical", "byte_quota": 16}
+  ]
+}

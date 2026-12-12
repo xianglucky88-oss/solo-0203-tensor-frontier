@@ -1,0 +1,29 @@
+{
+  "arrangement_order": [
+    "CAP-A-FP16",
+    "CAP-B-FP32"
+  ],
+  "receipts_received": [
+    "CAP-A-FP16",
+    "CAP-B-FP32"
+  ],
+  "receipts_pending": [],
+  "qualified_arrangements": [],
+  "capacity_exceeded_arrangements": [
+    "CAP-A-FP16",
+    "CAP-B-FP32"
+  ],
+  "precision_exceeded_fitting_arrangements": [],
+  "fitting_arrangements": [],
+  "cutoff": {
+    "stop_signal_id": "BUNDLE-WO-DRILL-CAPACITY",
+    "received_receipt_ids": [
+      "CAP-A-FP16",
+      "CAP-B-FP32"
+    ],
+    "note": "bundle drill run complete"
+  },
+  "verdict": "CAPACITY_INSUFFICIENT",
+  "verdict_zh": "容量不足",
+  "decision_basis": "every allowed arrangement was verified to exceed its actual resident-byte quota at the claim-before-release coexistence peak"
+}

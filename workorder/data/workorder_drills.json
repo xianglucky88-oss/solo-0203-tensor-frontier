@@ -1,0 +1,9 @@
+{
+  "schema": "tf-workorder-bundle/1",
+  "description": "Protocol branch drills executed with the same certification engine as the primary work order.",
+  "work_orders": [
+    {"file": "workorder_capacity.json"},
+    {"file": "workorder_precision.json"},
+    {"file": "workorder_both_qualified.json"}
+  ]
+}

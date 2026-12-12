@@ -1,0 +1,36 @@
+{
+  "arrangement_order": [
+    "BOTH-A-FP16",
+    "BOTH-B-FP32"
+  ],
+  "receipts_received": [
+    "BOTH-A-FP16",
+    "BOTH-B-FP32"
+  ],
+  "receipts_pending": [],
+  "qualified_arrangements": [
+    "BOTH-A-FP16",
+    "BOTH-B-FP32"
+  ],
+  "capacity_exceeded_arrangements": [],
+  "precision_exceeded_fitting_arrangements": [],
+  "fitting_arrangements": [
+    "BOTH-A-FP16",
+    "BOTH-B-FP32"
+  ],
+  "cutoff": {
+    "stop_signal_id": "BUNDLE-WO-DRILL-BOTH-QUALIFIED",
+    "received_receipt_ids": [
+      "BOTH-A-FP16",
+      "BOTH-B-FP32"
+    ],
+    "note": "bundle drill run complete"
+  },
+  "verdict": "DELIVER",
+  "verdict_zh": "交付合格布置",
+  "deliverable_arrangements": [
+    "BOTH-A-FP16",
+    "BOTH-B-FP32"
+  ],
+  "decision_basis": "at least one arrangement has a terminal qualified receipt with certified error intervals supporting every coordinate limit"
+}

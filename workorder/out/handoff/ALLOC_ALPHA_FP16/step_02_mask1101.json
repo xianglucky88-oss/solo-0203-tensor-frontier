@@ -1,0 +1,105 @@
+{
+  "format": "tf-handoff/1",
+  "kind": "intermediate",
+  "work_order_id": "WO-TF-20261212-01",
+  "arrangement_id": "ALLOC_ALPHA_FP16",
+  "device_id": "DEV-ALPHA",
+  "node_mask": 13,
+  "node_axes": [
+    "a",
+    "k"
+  ],
+  "shape": [
+    2,
+    3
+  ],
+  "storage_format": "fp16_rne",
+  "rounding_rule": "IEEE-754 binary16 storage; round to nearest, ties to even on save/readback",
+  "bytes_per_element": 2,
+  "values": [
+    {
+      "index": 0,
+      "coordinate": {
+        "a": 0,
+        "k": 0
+      },
+      "bits_hex": "0xbc00",
+      "stored_exact": {
+        "num": -1,
+        "den": 1,
+        "decimal": -1.0
+      },
+      "stored_decimal": -1.0
+    },
+    {
+      "index": 1,
+      "coordinate": {
+        "a": 0,
+        "k": 1
+      },
+      "bits_hex": "0x0000",
+      "stored_exact": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "stored_decimal": 0.0
+    },
+    {
+      "index": 2,
+      "coordinate": {
+        "a": 0,
+        "k": 2
+      },
+      "bits_hex": "0xc400",
+      "stored_exact": {
+        "num": -4,
+        "den": 1,
+        "decimal": -4.0
+      },
+      "stored_decimal": -4.0
+    },
+    {
+      "index": 3,
+      "coordinate": {
+        "a": 1,
+        "k": 0
+      },
+      "bits_hex": "0xc400",
+      "stored_exact": {
+        "num": -4,
+        "den": 1,
+        "decimal": -4.0
+      },
+      "stored_decimal": -4.0
+    },
+    {
+      "index": 4,
+      "coordinate": {
+        "a": 1,
+        "k": 1
+      },
+      "bits_hex": "0x4000",
+      "stored_exact": {
+        "num": 2,
+        "den": 1,
+        "decimal": 2.0
+      },
+      "stored_decimal": 2.0
+    },
+    {
+      "index": 5,
+      "coordinate": {
+        "a": 1,
+        "k": 2
+      },
+      "bits_hex": "0x4000",
+      "stored_exact": {
+        "num": 2,
+        "den": 1,
+        "decimal": 2.0
+      },
+      "stored_decimal": 2.0
+    }
+  ]
+}

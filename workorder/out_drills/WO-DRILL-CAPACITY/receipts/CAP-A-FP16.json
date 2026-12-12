@@ -1,0 +1,1042 @@
+{
+  "receipt_version": "tf-cert-receipt/1",
+  "work_order_id": "WO-DRILL-CAPACITY",
+  "arrangement_id": "CAP-A-FP16",
+  "device_id": "DEV-ALPHA",
+  "format": {
+    "format_id": "fp16_rne",
+    "family": "ieee",
+    "bytes_per_element": 2,
+    "rounding_rule": "IEEE-754 binary16 storage; round to nearest, ties to even on save/readback",
+    "ieee_ebits": 5,
+    "ieee_mbits": 10
+  },
+  "plan": {
+    "plan_id": "canonical",
+    "sexpr": "node(mask=1111,axes=['b', 'a'],held=4,peak=10,work=24,L=leaf(mask=0010,axes=['k', 'b']),R=node(mask=1101,axes=['a', 'k'],held=6,peak=9,work=12,L=leaf(mask=0001,axes=['a', 'k']),R=node(mask=1100,axes=['k'],held=3,peak=3,work=6,L=leaf(mask=0100,axes=['k', 'p']),R=leaf(mask=1000,axes=['p']))))",
+    "signature": {
+      "mask": 15,
+      "mask_bits": "1111",
+      "axes": [
+        "b",
+        "a"
+      ],
+      "work": 24,
+      "peak": 10,
+      "held_slots": 4,
+      "left": {
+        "mask": 2,
+        "mask_bits": "10",
+        "axes": [
+          "k",
+          "b"
+        ],
+        "work": 0,
+        "peak": 0,
+        "held_slots": 0,
+        "left": null,
+        "right": null
+      },
+      "right": {
+        "mask": 13,
+        "mask_bits": "1101",
+        "axes": [
+          "a",
+          "k"
+        ],
+        "work": 12,
+        "peak": 9,
+        "held_slots": 6,
+        "left": {
+          "mask": 1,
+          "mask_bits": "1",
+          "axes": [
+            "a",
+            "k"
+          ],
+          "work": 0,
+          "peak": 0,
+          "held_slots": 0,
+          "left": null,
+          "right": null
+        },
+        "right": {
+          "mask": 12,
+          "mask_bits": "1100",
+          "axes": [
+            "k"
+          ],
+          "work": 6,
+          "peak": 3,
+          "held_slots": 3,
+          "left": {
+            "mask": 4,
+            "mask_bits": "100",
+            "axes": [
+              "k",
+              "p"
+            ],
+            "work": 0,
+            "peak": 0,
+            "held_slots": 0,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "mask": 8,
+            "mask_bits": "1000",
+            "axes": [
+              "p"
+            ],
+            "work": 0,
+            "peak": 0,
+            "held_slots": 0,
+            "left": null,
+            "right": null
+          }
+        }
+      }
+    },
+    "logical_peak_slots": 10,
+    "work": 24,
+    "root_held_slots": 4
+  },
+  "reference": {
+    "source": "exact integer enumeration of recorded tensorfrontier.demo.example inputs; cross-checked with tensorfrontier.reference.evaluate",
+    "output_axes": [
+      "b",
+      "a"
+    ],
+    "values": [
+      -21,
+      12,
+      -26,
+      12
+    ]
+  },
+  "logical_ledger": {
+    "temporary_peak_slots": 10,
+    "replay_peak_slots": 10,
+    "tree_peak_slots": 10,
+    "final_live": {
+      "15": 4
+    },
+    "input_slots_separate": 20,
+    "journal": [
+      [
+        "claim",
+        12,
+        3,
+        3
+      ],
+      [
+        "claim",
+        13,
+        6,
+        9
+      ],
+      [
+        "release",
+        12,
+        3,
+        6
+      ],
+      [
+        "claim",
+        15,
+        4,
+        10
+      ],
+      [
+        "release",
+        13,
+        6,
+        4
+      ]
+    ],
+    "ledger_consistent": true
+  },
+  "byte_residency": {
+    "quota_bytes": 10,
+    "byte_peak": 20,
+    "capacity_ok": false,
+    "peak_event_index": 3,
+    "peak_coexistence_buffers": [
+      {
+        "node_mask": 13,
+        "logical_slots": 6,
+        "bytes": 12
+      },
+      {
+        "node_mask": 15,
+        "logical_slots": 4,
+        "bytes": 8
+      }
+    ],
+    "timeline": [
+      {
+        "event_index": 0,
+        "event": "claim",
+        "node_mask": 12,
+        "charged_slots": 3,
+        "journal_live_slots_total": 3,
+        "live_buffers": [
+          {
+            "node_mask": 12,
+            "logical_slots": 3,
+            "bytes": 6
+          }
+        ],
+        "resident_bytes_total": 6
+      },
+      {
+        "event_index": 1,
+        "event": "claim",
+        "node_mask": 13,
+        "charged_slots": 6,
+        "journal_live_slots_total": 9,
+        "live_buffers": [
+          {
+            "node_mask": 12,
+            "logical_slots": 3,
+            "bytes": 6
+          },
+          {
+            "node_mask": 13,
+            "logical_slots": 6,
+            "bytes": 12
+          }
+        ],
+        "resident_bytes_total": 18
+      },
+      {
+        "event_index": 2,
+        "event": "release",
+        "node_mask": 12,
+        "charged_slots": 3,
+        "journal_live_slots_total": 6,
+        "live_buffers": [
+          {
+            "node_mask": 13,
+            "logical_slots": 6,
+            "bytes": 12
+          }
+        ],
+        "resident_bytes_total": 12
+      },
+      {
+        "event_index": 3,
+        "event": "claim",
+        "node_mask": 15,
+        "charged_slots": 4,
+        "journal_live_slots_total": 10,
+        "live_buffers": [
+          {
+            "node_mask": 13,
+            "logical_slots": 6,
+            "bytes": 12
+          },
+          {
+            "node_mask": 15,
+            "logical_slots": 4,
+            "bytes": 8
+          }
+        ],
+        "resident_bytes_total": 20
+      },
+      {
+        "event_index": 4,
+        "event": "release",
+        "node_mask": 13,
+        "charged_slots": 6,
+        "journal_live_slots_total": 4,
+        "live_buffers": [
+          {
+            "node_mask": 15,
+            "logical_slots": 4,
+            "bytes": 8
+          }
+        ],
+        "resident_bytes_total": 8
+      }
+    ],
+    "inputs_listed_separately": {
+      "input_slots_total": 20,
+      "input_bytes_in_format": 40,
+      "breakdown": [
+        {
+          "operand_index": 0,
+          "axes": [
+            "a",
+            "k"
+          ],
+          "slots": 6,
+          "bytes_in_format": 12
+        },
+        {
+          "operand_index": 1,
+          "axes": [
+            "k",
+            "b"
+          ],
+          "slots": 6,
+          "bytes_in_format": 12
+        },
+        {
+          "operand_index": 2,
+          "axes": [
+            "k",
+            "p"
+          ],
+          "slots": 6,
+          "bytes_in_format": 12
+        },
+        {
+          "operand_index": 3,
+          "axes": [
+            "p"
+          ],
+          "slots": 2,
+          "bytes_in_format": 4
+        }
+      ],
+      "note": "original externally owned inputs are excluded from the intermediate residency quota per work-order rule"
+    }
+  },
+  "handoff_report_format": "tf-handoff/1",
+  "handoff_artifacts": [
+    "handoff/CAP-A-FP16/step_01_mask1100.json",
+    "handoff/CAP-A-FP16/step_02_mask1101.json",
+    "handoff/CAP-A-FP16/step_03_mask1111.json"
+  ],
+  "output_readback_artifact": "handoff/CAP-A-FP16/step_03_mask1111.json",
+  "output_readback_copy": "readback/CAP-A-FP16_output.json",
+  "rounding_events": [
+    {
+      "node_mask": 12,
+      "node_axes": [
+        "k"
+      ],
+      "coordinate_index": 0,
+      "coordinate": {
+        "k": 0
+      },
+      "pre_round_exact": {
+        "num": -1,
+        "den": 1,
+        "decimal": -1.0
+      },
+      "stored_exact": {
+        "num": -1,
+        "den": 1,
+        "decimal": -1.0
+      },
+      "rounding_delta": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "local_grid_step": {
+        "num": 1,
+        "den": 1024,
+        "decimal": 0.0009765625
+      },
+      "rounding_radius": {
+        "num": 1,
+        "den": 2048,
+        "decimal": 0.00048828125
+      },
+      "bits_hex": "0xbc00",
+      "rounding_changed_value": false
+    },
+    {
+      "node_mask": 12,
+      "node_axes": [
+        "k"
+      ],
+      "coordinate_index": 1,
+      "coordinate": {
+        "k": 1
+      },
+      "pre_round_exact": {
+        "num": 2,
+        "den": 1,
+        "decimal": 2.0
+      },
+      "stored_exact": {
+        "num": 2,
+        "den": 1,
+        "decimal": 2.0
+      },
+      "rounding_delta": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "local_grid_step": {
+        "num": 1,
+        "den": 512,
+        "decimal": 0.001953125
+      },
+      "rounding_radius": {
+        "num": 1,
+        "den": 1024,
+        "decimal": 0.0009765625
+      },
+      "bits_hex": "0x4000",
+      "rounding_changed_value": false
+    },
+    {
+      "node_mask": 12,
+      "node_axes": [
+        "k"
+      ],
+      "coordinate_index": 2,
+      "coordinate": {
+        "k": 2
+      },
+      "pre_round_exact": {
+        "num": -2,
+        "den": 1,
+        "decimal": -2.0
+      },
+      "stored_exact": {
+        "num": -2,
+        "den": 1,
+        "decimal": -2.0
+      },
+      "rounding_delta": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "local_grid_step": {
+        "num": 1,
+        "den": 512,
+        "decimal": 0.001953125
+      },
+      "rounding_radius": {
+        "num": 1,
+        "den": 1024,
+        "decimal": 0.0009765625
+      },
+      "bits_hex": "0xc000",
+      "rounding_changed_value": false
+    },
+    {
+      "node_mask": 13,
+      "node_axes": [
+        "a",
+        "k"
+      ],
+      "coordinate_index": 0,
+      "coordinate": {
+        "a": 0,
+        "k": 0
+      },
+      "pre_round_exact": {
+        "num": -1,
+        "den": 1,
+        "decimal": -1.0
+      },
+      "stored_exact": {
+        "num": -1,
+        "den": 1,
+        "decimal": -1.0
+      },
+      "rounding_delta": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "local_grid_step": {
+        "num": 1,
+        "den": 1024,
+        "decimal": 0.0009765625
+      },
+      "rounding_radius": {
+        "num": 1,
+        "den": 2048,
+        "decimal": 0.00048828125
+      },
+      "bits_hex": "0xbc00",
+      "rounding_changed_value": false
+    },
+    {
+      "node_mask": 13,
+      "node_axes": [
+        "a",
+        "k"
+      ],
+      "coordinate_index": 1,
+      "coordinate": {
+        "a": 0,
+        "k": 1
+      },
+      "pre_round_exact": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "stored_exact": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "rounding_delta": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "local_grid_step": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "rounding_radius": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "bits_hex": "0x0000",
+      "rounding_changed_value": false
+    },
+    {
+      "node_mask": 13,
+      "node_axes": [
+        "a",
+        "k"
+      ],
+      "coordinate_index": 2,
+      "coordinate": {
+        "a": 0,
+        "k": 2
+      },
+      "pre_round_exact": {
+        "num": -4,
+        "den": 1,
+        "decimal": -4.0
+      },
+      "stored_exact": {
+        "num": -4,
+        "den": 1,
+        "decimal": -4.0
+      },
+      "rounding_delta": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "local_grid_step": {
+        "num": 1,
+        "den": 256,
+        "decimal": 0.00390625
+      },
+      "rounding_radius": {
+        "num": 1,
+        "den": 512,
+        "decimal": 0.001953125
+      },
+      "bits_hex": "0xc400",
+      "rounding_changed_value": false
+    },
+    {
+      "node_mask": 13,
+      "node_axes": [
+        "a",
+        "k"
+      ],
+      "coordinate_index": 3,
+      "coordinate": {
+        "a": 1,
+        "k": 0
+      },
+      "pre_round_exact": {
+        "num": -4,
+        "den": 1,
+        "decimal": -4.0
+      },
+      "stored_exact": {
+        "num": -4,
+        "den": 1,
+        "decimal": -4.0
+      },
+      "rounding_delta": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "local_grid_step": {
+        "num": 1,
+        "den": 256,
+        "decimal": 0.00390625
+      },
+      "rounding_radius": {
+        "num": 1,
+        "den": 512,
+        "decimal": 0.001953125
+      },
+      "bits_hex": "0xc400",
+      "rounding_changed_value": false
+    },
+    {
+      "node_mask": 13,
+      "node_axes": [
+        "a",
+        "k"
+      ],
+      "coordinate_index": 4,
+      "coordinate": {
+        "a": 1,
+        "k": 1
+      },
+      "pre_round_exact": {
+        "num": 2,
+        "den": 1,
+        "decimal": 2.0
+      },
+      "stored_exact": {
+        "num": 2,
+        "den": 1,
+        "decimal": 2.0
+      },
+      "rounding_delta": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "local_grid_step": {
+        "num": 1,
+        "den": 512,
+        "decimal": 0.001953125
+      },
+      "rounding_radius": {
+        "num": 1,
+        "den": 1024,
+        "decimal": 0.0009765625
+      },
+      "bits_hex": "0x4000",
+      "rounding_changed_value": false
+    },
+    {
+      "node_mask": 13,
+      "node_axes": [
+        "a",
+        "k"
+      ],
+      "coordinate_index": 5,
+      "coordinate": {
+        "a": 1,
+        "k": 2
+      },
+      "pre_round_exact": {
+        "num": 2,
+        "den": 1,
+        "decimal": 2.0
+      },
+      "stored_exact": {
+        "num": 2,
+        "den": 1,
+        "decimal": 2.0
+      },
+      "rounding_delta": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "local_grid_step": {
+        "num": 1,
+        "den": 512,
+        "decimal": 0.001953125
+      },
+      "rounding_radius": {
+        "num": 1,
+        "den": 1024,
+        "decimal": 0.0009765625
+      },
+      "bits_hex": "0x4000",
+      "rounding_changed_value": false
+    },
+    {
+      "node_mask": 15,
+      "node_axes": [
+        "b",
+        "a"
+      ],
+      "coordinate_index": 0,
+      "coordinate": {
+        "b": 0,
+        "a": 0
+      },
+      "pre_round_exact": {
+        "num": -21,
+        "den": 1,
+        "decimal": -21.0
+      },
+      "stored_exact": {
+        "num": -21,
+        "den": 1,
+        "decimal": -21.0
+      },
+      "rounding_delta": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "local_grid_step": {
+        "num": 1,
+        "den": 64,
+        "decimal": 0.015625
+      },
+      "rounding_radius": {
+        "num": 1,
+        "den": 128,
+        "decimal": 0.0078125
+      },
+      "bits_hex": "0xcd40",
+      "rounding_changed_value": false
+    },
+    {
+      "node_mask": 15,
+      "node_axes": [
+        "b",
+        "a"
+      ],
+      "coordinate_index": 1,
+      "coordinate": {
+        "b": 0,
+        "a": 1
+      },
+      "pre_round_exact": {
+        "num": 12,
+        "den": 1,
+        "decimal": 12.0
+      },
+      "stored_exact": {
+        "num": 12,
+        "den": 1,
+        "decimal": 12.0
+      },
+      "rounding_delta": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "local_grid_step": {
+        "num": 1,
+        "den": 128,
+        "decimal": 0.0078125
+      },
+      "rounding_radius": {
+        "num": 1,
+        "den": 256,
+        "decimal": 0.00390625
+      },
+      "bits_hex": "0x4a00",
+      "rounding_changed_value": false
+    },
+    {
+      "node_mask": 15,
+      "node_axes": [
+        "b",
+        "a"
+      ],
+      "coordinate_index": 2,
+      "coordinate": {
+        "b": 1,
+        "a": 0
+      },
+      "pre_round_exact": {
+        "num": -26,
+        "den": 1,
+        "decimal": -26.0
+      },
+      "stored_exact": {
+        "num": -26,
+        "den": 1,
+        "decimal": -26.0
+      },
+      "rounding_delta": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "local_grid_step": {
+        "num": 1,
+        "den": 64,
+        "decimal": 0.015625
+      },
+      "rounding_radius": {
+        "num": 1,
+        "den": 128,
+        "decimal": 0.0078125
+      },
+      "bits_hex": "0xce80",
+      "rounding_changed_value": false
+    },
+    {
+      "node_mask": 15,
+      "node_axes": [
+        "b",
+        "a"
+      ],
+      "coordinate_index": 3,
+      "coordinate": {
+        "b": 1,
+        "a": 1
+      },
+      "pre_round_exact": {
+        "num": 12,
+        "den": 1,
+        "decimal": 12.0
+      },
+      "stored_exact": {
+        "num": 12,
+        "den": 1,
+        "decimal": 12.0
+      },
+      "rounding_delta": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "local_grid_step": {
+        "num": 1,
+        "den": 128,
+        "decimal": 0.0078125
+      },
+      "rounding_radius": {
+        "num": 1,
+        "den": 256,
+        "decimal": 0.00390625
+      },
+      "bits_hex": "0x4a00",
+      "rounding_changed_value": false
+    }
+  ],
+  "coordinate_certificates": [
+    {
+      "coordinate_index": 0,
+      "coordinate": {
+        "b": 0,
+        "a": 0
+      },
+      "absolute_tolerance": 1.0,
+      "reference_exact": -21,
+      "readback_exact": {
+        "num": -21,
+        "den": 1,
+        "decimal": -21.0
+      },
+      "readback_decimal": -21.0,
+      "root_bits_hex": "0xcd40",
+      "actual_abs_error_exact": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "actual_abs_error_decimal": 0.0,
+      "certified_value_envelope": {
+        "lo": {
+          "num": -21533,
+          "den": 1024,
+          "decimal": -21.0283203125
+        },
+        "hi": {
+          "num": -21475,
+          "den": 1024,
+          "decimal": -20.9716796875
+        }
+      },
+      "certified_error_interval": {
+        "lo": {
+          "num": 0,
+          "den": 1,
+          "decimal": 0.0
+        },
+        "hi": {
+          "num": 29,
+          "den": 1024,
+          "decimal": 0.0283203125
+        }
+      },
+      "certified_interval_decimal": [
+        0.0,
+        0.0283203125
+      ],
+      "interval_covers_actual_error": true,
+      "interval_upper_within_tolerance": true,
+      "exact_error_within_tolerance": true
+    },
+    {
+      "coordinate_index": 1,
+      "coordinate": {
+        "b": 0,
+        "a": 1
+      },
+      "absolute_tolerance": 1.0,
+      "reference_exact": 12,
+      "readback_exact": {
+        "num": 12,
+        "den": 1,
+        "decimal": 12.0
+      },
+      "readback_decimal": 12.0,
+      "root_bits_hex": "0x4a00",
+      "actual_abs_error_exact": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "actual_abs_error_decimal": 0.0,
+      "certified_value_envelope": {
+        "lo": {
+          "num": 1533,
+          "den": 128,
+          "decimal": 11.9765625
+        },
+        "hi": {
+          "num": 1539,
+          "den": 128,
+          "decimal": 12.0234375
+        }
+      },
+      "certified_error_interval": {
+        "lo": {
+          "num": 0,
+          "den": 1,
+          "decimal": 0.0
+        },
+        "hi": {
+          "num": 3,
+          "den": 128,
+          "decimal": 0.0234375
+        }
+      },
+      "certified_interval_decimal": [
+        0.0,
+        0.0234375
+      ],
+      "interval_covers_actual_error": true,
+      "interval_upper_within_tolerance": true,
+      "exact_error_within_tolerance": true
+    },
+    {
+      "coordinate_index": 2,
+      "coordinate": {
+        "b": 1,
+        "a": 0
+      },
+      "absolute_tolerance": 1.0,
+      "reference_exact": -26,
+      "readback_exact": {
+        "num": -26,
+        "den": 1,
+        "decimal": -26.0
+      },
+      "readback_decimal": -26.0,
+      "root_bits_hex": "0xce80",
+      "actual_abs_error_exact": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "actual_abs_error_decimal": 0.0,
+      "certified_value_envelope": {
+        "lo": {
+          "num": -13329,
+          "den": 512,
+          "decimal": -26.033203125
+        },
+        "hi": {
+          "num": -13295,
+          "den": 512,
+          "decimal": -25.966796875
+        }
+      },
+      "certified_error_interval": {
+        "lo": {
+          "num": 0,
+          "den": 1,
+          "decimal": 0.0
+        },
+        "hi": {
+          "num": 17,
+          "den": 512,
+          "decimal": 0.033203125
+        }
+      },
+      "certified_interval_decimal": [
+        0.0,
+        0.033203125
+      ],
+      "interval_covers_actual_error": true,
+      "interval_upper_within_tolerance": true,
+      "exact_error_within_tolerance": true
+    },
+    {
+      "coordinate_index": 3,
+      "coordinate": {
+        "b": 1,
+        "a": 1
+      },
+      "absolute_tolerance": 1.0,
+      "reference_exact": 12,
+      "readback_exact": {
+        "num": 12,
+        "den": 1,
+        "decimal": 12.0
+      },
+      "readback_decimal": 12.0,
+      "root_bits_hex": "0x4a00",
+      "actual_abs_error_exact": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "actual_abs_error_decimal": 0.0,
+      "certified_value_envelope": {
+        "lo": {
+          "num": 383,
+          "den": 32,
+          "decimal": 11.96875
+        },
+        "hi": {
+          "num": 385,
+          "den": 32,
+          "decimal": 12.03125
+        }
+      },
+      "certified_error_interval": {
+        "lo": {
+          "num": 0,
+          "den": 1,
+          "decimal": 0.0
+        },
+        "hi": {
+          "num": 1,
+          "den": 32,
+          "decimal": 0.03125
+        }
+      },
+      "certified_interval_decimal": [
+        0.0,
+        0.03125
+      ],
+      "interval_covers_actual_error": true,
+      "interval_upper_within_tolerance": true,
+      "exact_error_within_tolerance": true
+    }
+  ],
+  "certificate_checks": {
+    "all_intervals_cover_exact_error": true,
+    "all_interval_uppers_within_tolerance": true,
+    "all_exact_errors_within_tolerance": true,
+    "ieee_rounder_struct_crosscheck": [
+      "fp16_rne: 3507 exact round-trip/struct comparisons, mismatches=0",
+      "fp32_rne: 4000 exact round-trip/struct comparisons, mismatches=0"
+    ]
+  },
+  "status": "capacity_exceeded",
+  "reason": "byte peak 20 B (format fp16_rne, 2 B/elem, logical peak 10 slots) exceeds arrangement quota 10 B at journal event 3"
+}

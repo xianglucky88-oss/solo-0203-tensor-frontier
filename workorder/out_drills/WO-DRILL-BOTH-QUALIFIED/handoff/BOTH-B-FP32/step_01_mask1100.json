@@ -1,0 +1,58 @@
+{
+  "format": "tf-handoff/1",
+  "kind": "intermediate",
+  "work_order_id": "WO-DRILL-BOTH-QUALIFIED",
+  "arrangement_id": "BOTH-B-FP32",
+  "device_id": "DEV-BETA",
+  "node_mask": 12,
+  "node_axes": [
+    "k"
+  ],
+  "shape": [
+    3
+  ],
+  "storage_format": "fp32_rne",
+  "rounding_rule": "IEEE-754 binary32 storage; round to nearest, ties to even on save/readback",
+  "bytes_per_element": 4,
+  "values": [
+    {
+      "index": 0,
+      "coordinate": {
+        "k": 0
+      },
+      "bits_hex": "0xbf800000",
+      "stored_exact": {
+        "num": -1,
+        "den": 1,
+        "decimal": -1.0
+      },
+      "stored_decimal": -1.0
+    },
+    {
+      "index": 1,
+      "coordinate": {
+        "k": 1
+      },
+      "bits_hex": "0x40000000",
+      "stored_exact": {
+        "num": 2,
+        "den": 1,
+        "decimal": 2.0
+      },
+      "stored_decimal": 2.0
+    },
+    {
+      "index": 2,
+      "coordinate": {
+        "k": 2
+      },
+      "bits_hex": "0xc0000000",
+      "stored_exact": {
+        "num": -2,
+        "den": 1,
+        "decimal": -2.0
+      },
+      "stored_decimal": -2.0
+    }
+  ]
+}

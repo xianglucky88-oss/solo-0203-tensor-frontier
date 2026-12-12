@@ -1,0 +1,105 @@
+{
+  "format": "tf-handoff/1",
+  "kind": "intermediate",
+  "work_order_id": "WO-DRILL-PRECISION",
+  "arrangement_id": "PREC-B-S8G2",
+  "device_id": "DEV-COARSE-S8G2",
+  "node_mask": 13,
+  "node_axes": [
+    "a",
+    "k"
+  ],
+  "shape": [
+    2,
+    3
+  ],
+  "storage_format": "q8_s2_away",
+  "rounding_rule": "signed 8-bit fixed grid, stored value = code*2; nearest grid, ties away from zero",
+  "bytes_per_element": 1,
+  "values": [
+    {
+      "index": 0,
+      "coordinate": {
+        "a": 0,
+        "k": 0
+      },
+      "bits_hex": "0xff",
+      "stored_exact": {
+        "num": -2,
+        "den": 1,
+        "decimal": -2.0
+      },
+      "stored_decimal": -2.0
+    },
+    {
+      "index": 1,
+      "coordinate": {
+        "a": 0,
+        "k": 1
+      },
+      "bits_hex": "0x00",
+      "stored_exact": {
+        "num": 0,
+        "den": 1,
+        "decimal": 0.0
+      },
+      "stored_decimal": 0.0
+    },
+    {
+      "index": 2,
+      "coordinate": {
+        "a": 0,
+        "k": 2
+      },
+      "bits_hex": "0xfe",
+      "stored_exact": {
+        "num": -4,
+        "den": 1,
+        "decimal": -4.0
+      },
+      "stored_decimal": -4.0
+    },
+    {
+      "index": 3,
+      "coordinate": {
+        "a": 1,
+        "k": 0
+      },
+      "bits_hex": "0xfc",
+      "stored_exact": {
+        "num": -8,
+        "den": 1,
+        "decimal": -8.0
+      },
+      "stored_decimal": -8.0
+    },
+    {
+      "index": 4,
+      "coordinate": {
+        "a": 1,
+        "k": 1
+      },
+      "bits_hex": "0x01",
+      "stored_exact": {
+        "num": 2,
+        "den": 1,
+        "decimal": 2.0
+      },
+      "stored_decimal": 2.0
+    },
+    {
+      "index": 5,
+      "coordinate": {
+        "a": 1,
+        "k": 2
+      },
+      "bits_hex": "0x01",
+      "stored_exact": {
+        "num": 2,
+        "den": 1,
+        "decimal": 2.0
+      },
+      "stored_decimal": 2.0
+    }
+  ]
+}

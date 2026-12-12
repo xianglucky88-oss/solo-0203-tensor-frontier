@@ -1,0 +1,68 @@
+{
+  "schema": "tf-workorder/1",
+  "work_order_id": "WO-TF-20261212-01",
+  "title": "同一组具名张量收缩的双设备分批布置与精度/驻留认证",
+  "execution_model": "精确记录的原始输入直接作为收缩叶子（与集中参照同一精确记录，另列）；每个二叉中间节点在其读回值上做精确有理数收缩，节点结果按所选格式的公开舍入规则舍入，按 tf-handoff/1 回报格式保存位模式并从磁盘读回解码后供父节点使用；根节点输出同样保存/读回得到实际读数。（如需把输入也按设备格式装载舍入，可置 round_recorded_inputs_through_format=true；本工单默认否。）",
+  "round_recorded_inputs_through_format": false,
+  "network": {
+    "record_source": "tensorfrontier.demo.example",
+    "output_axes": ["b", "a"],
+    "inputs": [
+      {"id": "IN-A", "axes": ["a", "k"], "shape": [2, 3], "values": [1, 0, 2, 4, 1, -1]},
+      {"id": "IN-B", "axes": ["k", "b"], "shape": [3, 2], "values": [1, 2, 3, 4, 5, 6]},
+      {"id": "IN-C", "axes": ["k", "p"], "shape": [3, 2], "values": [0, 1, 1, 0, 0, 2]},
+      {"id": "IN-D", "axes": ["p"], "shape": [2], "values": [2, -1]}
+    ]
+  },
+  "coordinates": [
+    {"index": 0, "coord": {"b": 0, "a": 0}},
+    {"index": 1, "coord": {"b": 0, "a": 1}},
+    {"index": 2, "coord": {"b": 1, "a": 0}},
+    {"index": 3, "coord": {"b": 1, "a": 1}}
+  ],
+  "reference_exact": [-21, 12, -26, 12],
+  "abs_tol_by_coordinate": [1.0, 1.0, 1.0, 1.0],
+  "resident_byte_quota": 32,
+  "residency_rule": "字节峰值按分配日志的 claim-before-release 重建：新结果分配时尚未释放的旧中间结果与之并存并计入；原始外部输入槽位另列，不计入中间驻留额度。",
+  "devices": [
+    {
+      "device_id": "DEV-ALPHA",
+      "name": "甲设备（低宽存储批次）",
+      "available_formats": ["fp16_rne"],
+      "format_rules": {
+        "fp16_rne": "IEEE-754 binary16，1 符号+5 指数+10 尾数；保存/读回时就近舍入、偶优先（RNE）；每元素 2 字节"
+      }
+    },
+    {
+      "device_id": "DEV-BETA",
+      "name": "乙设备（全宽存储批次）",
+      "available_formats": ["fp32_rne"],
+      "format_rules": {
+        "fp32_rne": "IEEE-754 binary32，1 符号+8 指数+23 尾数；保存/读回时就近舍入、偶优先（RNE）；每元素 4 字节"
+      }
+    }
+  ],
+  "allowed_plans": [
+    {"plan_id": "canonical", "description": "库 Pareto 前沿唯一极点：work=24、logical peak=10 slots 的规范二叉树（bind(network,大预算) 所选）"}
+  ],
+  "arrangements": [
+    {
+      "arrangement_id": "ALLOC_ALPHA_FP16",
+      "device_id": "DEV-ALPHA",
+      "format_id": "fp16_rne",
+      "format_bytes": 2,
+      "plan_id": "canonical",
+      "byte_quota": 32,
+      "note": "与 ALLOC_BETA_FP32 同一计划树、同一逻辑峰值 10 槽；仅格式位宽与设备额度不同"
+    },
+    {
+      "arrangement_id": "ALLOC_BETA_FP32",
+      "device_id": "DEV-BETA",
+      "format_id": "fp32_rne",
+      "format_bytes": 4,
+      "plan_id": "canonical",
+      "byte_quota": 32,
+      "note": "同一计划树；4 字节位宽使并存峰值达到 40 B"
+    }
+  ]
+}
