@@ -60,6 +60,22 @@
 | `tensorfrontier/unary.py` | Account for reducing or permuting a single input. | `plan` |
 | `tensorfrontier/validate.py` | Recompute structural and numeric plan invariants before execution. | `require` |
 | `tensorfrontier/volume.py` | Calculate scalar slot volume including scalar intermediates. | `slots` |
+| `tensorfrontier/duet/workorder.py` | Bind a two-party split: segments, per-endpoint input-version hashes, result axes, element caps. | `WorkOrder`, `build_order`, `slice_operand` |
+| `tensorfrontier/duet/budget.py` | Meter logical elements held beyond an endpoint's original inputs, including coexisting intermediates and the outbox. | `BudgetMeter`, `BudgetViolation` |
+| `tensorfrontier/duet/endpoint.py` | Run one endpoint on its slice only; fsum chunks and bisect when an exact partial leaves the finite range. | `run_endpoint`, `EndpointRun` |
+| `tensorfrontier/duet/receipt.py` | Sealed, self-contained, JSON-exact receipts binding order/sample/segment/versions/axes/peak. | `Receipt` |
+| `tensorfrontier/duet/merger.py` | Reconstruct the full result from receipts without tensors; exact-cover, dedupe, conflict and version checks. | `merge`, `MergeFailure`, `MergeReport` |
+| `tensorfrontier/duet/summing.py` | Exact summation that stays finite when an intermediate overflows but the total is representable. | `cancellable_fsum` |
+| `tensorfrontier/duet/inbox.py` | Offline JSON inbox allowing out-of-order and duplicate delivery. | `Inbox` |
+
+## 两端分段协作合同
+
+| 入口 | 正常行为 | 边界或失败 |
+| --- | --- | --- |
+| `duet.workorder:build_order` | 切分轴被分成两个非空、互不重叠、联合穷尽的区段，并按各端实际持有的切片/共享载荷计算版本哈希 | 切分点越界、分裂轴不在任何操作数中、输出包含分裂轴时拒绝 |
+| `duet.endpoint:run_endpoint` | 仅依据本端切片与允许的共享输入产出覆盖本端区段的有限回执，峰值不超工单上限 | 输入版本不符拒绝；精确部分和超域时自适应二分，宽为 1 仍超域报错；超额抛 `BudgetViolation` |
+| `duet.receipt:Receipt.from_json` | 校验封条并以 `float.hex` 精确还原有限载荷 | 封条不符或载荷非有限立即拒绝 |
+| `duet.merger:merge` | 精确覆盖、版本与预算全部通过后，按指定轴序逐元素精确求和 | 缺件/重叠、同覆盖异值、不相容版本、预算谎报、绑定不符分别报错，绝不把空位当零 |
 
 ## 验证边界
 

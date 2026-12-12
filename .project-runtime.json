@@ -47,6 +47,10 @@
     {
       "workflow_id": "pass_through",
       "command": "python3 -m tensorfrontier.demo pass_through"
+    },
+    {
+      "workflow_id": "duet",
+      "command": "python3 -m tensorfrontier.duet.demo"
     }
   ]
 }
