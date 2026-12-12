@@ -22,6 +22,10 @@
 | `tensorfrontier.incidents:incidence` | 某共享轴仍在未读入的操作数时保留其变元 | 提前求和会丢失共同乘积 |
 | `tensorfrontier.network:compile` | 同名轴尺寸统一且输出轴存在 | 尺寸冲突和未知轴立即拒绝 |
 | `tensorfrontier.unary:plan` | 透传复用外部输入而转置按实际槽数计费 | 转置预算不足不能分配输出 |
+| `tensorfrontier.counting:submit` | 沿请求已绑定计划按输出轴交付精确整数计数，正计数坐标带逐因子见证，零坐标无见证 | 字节或临时槽预算越界拒绝 |
+| `tensorfrontier.assembly:Assembler.ingest` | 同版分片可核对坐标覆盖与版本，重复同片只计一次 | 较旧版、同版缺片、同版冲突分别报告 |
+| `tensorfrontier.witnesses:review` | 复核方用同版因子逐因子重验见证 | 移用于其他请求、版本或坐标的见证被拒绝 |
+| `tensorfrontier.capacity:replay_byte_journal` | 字节账本回放峰值并在末尾排空 | 损坏的驻留字节总数被拒绝 |
 
 ## 模块职责
 
@@ -60,6 +64,16 @@
 | `tensorfrontier/unary.py` | Account for reducing or permuting a single input. | `plan` |
 | `tensorfrontier/validate.py` | Recompute structural and numeric plan invariants before execution. | `require` |
 | `tensorfrontier/volume.py` | Calculate scalar slot volume including scalar intermediates. | `slots` |
+| `tensorfrontier/factors.py` | Register named boolean factors as sets of allowed label combinations. | `Factor` |
+| `tensorfrontier/itensor.py` | Hold exact nonnegative integer count tensors and contract them without float loss. | `ITensor`, `contract` |
+| `tensorfrontier/shards.py` | Split a versioned factor relation into numbered, slice-owned shards. | `Shard`, `layout_full`, `layout_split` |
+| `tensorfrontier/assembly.py` | Assemble versioned shards and classify stale, missing, conflicting and duplicate pieces. | `Assembler`, `FactorReceipt` |
+| `tensorfrontier/witnesses.py` | Build compact factor-by-factor witnesses and independently re-review them per request, version and coordinate. | `Witness`, `review` |
+| `tensorfrontier/digests.py` | Bind requests, versions and coordinates into tamper-evident witness tokens. | `witness_token`, `digest` |
+| `tensorfrontier/capacity.py` | Meter peak resident bytes across counting, witness verification and delivery with replayable journals. | `ByteMeter`, `ByteCapacityError`, `replay_byte_journal` |
+| `tensorfrontier/counting.py` | Run exact integer inference on the plans already bound to each request. | `submit`, `assemble_and_submit`, `prepare`, `run_counting` |
+| `tensorfrontier/reference_counts.py` | Independent exact-count oracles: brute force, memoized elimination and chain-funnel recurrence. | `brute_force`, `memoized_counts`, `chain_funnel_recurrence` |
+| `tensorfrontier/delivery.py` | Publish integer counts, per-coordinate witnesses, factor versions and coverage as one immutable value. | `Delivery` |
 
 ## 验证边界
 

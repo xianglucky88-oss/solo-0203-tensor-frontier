@@ -274,6 +274,99 @@
       "entries": [
         "slots"
       ]
+    },
+    {
+      "id": "factors",
+      "path": "tensorfrontier/factors.py",
+      "responsibility": "Register named boolean factors as sets of allowed label combinations.",
+      "entries": [
+        "Factor"
+      ]
+    },
+    {
+      "id": "itensor",
+      "path": "tensorfrontier/itensor.py",
+      "responsibility": "Hold exact nonnegative integer count tensors and contract them without float loss.",
+      "entries": [
+        "ITensor",
+        "contract"
+      ]
+    },
+    {
+      "id": "shards",
+      "path": "tensorfrontier/shards.py",
+      "responsibility": "Split a versioned factor relation into numbered, slice-owned shards.",
+      "entries": [
+        "Shard",
+        "layout_full",
+        "layout_split"
+      ]
+    },
+    {
+      "id": "assembly",
+      "path": "tensorfrontier/assembly.py",
+      "responsibility": "Assemble versioned shards and classify stale, missing, conflicting and duplicate pieces.",
+      "entries": [
+        "Assembler",
+        "FactorReceipt"
+      ]
+    },
+    {
+      "id": "witnesses",
+      "path": "tensorfrontier/witnesses.py",
+      "responsibility": "Build factor-by-factor witnesses and independently re-review them per request, version and coordinate.",
+      "entries": [
+        "Witness",
+        "review"
+      ]
+    },
+    {
+      "id": "digests",
+      "path": "tensorfrontier/digests.py",
+      "responsibility": "Bind requests, versions and coordinates into tamper-evident witness tokens.",
+      "entries": [
+        "witness_token",
+        "digest"
+      ]
+    },
+    {
+      "id": "capacity",
+      "path": "tensorfrontier/capacity.py",
+      "responsibility": "Meter peak resident bytes across counting, verification and delivery with replayable journals.",
+      "entries": [
+        "ByteMeter",
+        "ByteCapacityError",
+        "replay_byte_journal"
+      ]
+    },
+    {
+      "id": "counting",
+      "path": "tensorfrontier/counting.py",
+      "responsibility": "Run exact integer inference on the plans already bound to each request.",
+      "entries": [
+        "submit",
+        "assemble_and_submit",
+        "prepare",
+        "run_counting"
+      ]
+    },
+    {
+      "id": "reference_counts",
+      "path": "tensorfrontier/reference_counts.py",
+      "responsibility": "Independent exact-count oracles: brute force, memoized elimination and chain-funnel recurrence.",
+      "entries": [
+        "brute_force",
+        "memoized_counts",
+        "chain_funnel_recurrence"
+      ]
+    },
+    {
+      "id": "delivery",
+      "path": "tensorfrontier/delivery.py",
+      "responsibility": "Publish integer counts, witnesses, factor versions and coverage as one immutable value.",
+      "entries": [
+        "Delivery"
+      ]
     }
   ],
   "workflows": [
@@ -488,6 +581,116 @@
         "Permute an already materialized tensor without changing coordinate values.",
         "Select the cheapest feasible plan under a caller's slot budget."
       ]
+    },
+    {
+      "id": "exact_counts",
+      "name": "精确整数计数与逐因子见证",
+      "entry": "tensorfrontier.counting:submit",
+      "success": "沿绑定计划按输出轴交付精确整数计数，正坐标带见证零坐标无见证",
+      "failure": "字节或临时槽预算越界拒绝",
+      "verification": "python3 -m tensorfrontier.demo exact_counts",
+      "module_ids": [
+        "factors",
+        "itensor",
+        "counting",
+        "witnesses",
+        "capacity",
+        "delivery",
+        "reference_counts"
+      ],
+      "steps": [
+        "Register named boolean factors as sets of allowed label combinations.",
+        "Hold exact nonnegative integer count tensors and contract them without float loss.",
+        "Run exact integer inference on the plans already bound to each request.",
+        "Build factor-by-factor witnesses and independently re-review them per request, version and coordinate.",
+        "Meter peak resident bytes across counting, verification and delivery with replayable journals.",
+        "Publish integer counts, witnesses, factor versions and coverage as one immutable value.",
+        "Provide independent exact-count oracles."
+      ]
+    },
+    {
+      "id": "indistinguishable_float",
+      "name": "浮点不可区分的差一计数",
+      "entry": "tensorfrontier.counting:submit",
+      "success": "两个超过浮点精确整数范围且相差一的计数仍可精确区分",
+      "failure": "见证缺失或与参考器不符即失败",
+      "verification": "python3 -m tensorfrontier.demo indistinguishable_float",
+      "module_ids": [
+        "factors",
+        "itensor",
+        "counting",
+        "witnesses",
+        "reference_counts",
+        "delivery"
+      ],
+      "steps": [
+        "Construct a funnel whose adjacent output counts differ by one above the float64 exact-integer range.",
+        "Contract exact integers along the bound plan while float readings collapse.",
+        "Cross-check an independent chain recurrence and an enumerable brute-force oracle.",
+        "Seal and review a factor-by-factor witness for each positive coordinate."
+      ]
+    },
+    {
+      "id": "shards",
+      "name": "版本化分片装配回执",
+      "entry": "tensorfrontier.assembly:Assembler.ingest",
+      "success": "完整与分片布局、任意到达顺序下计数一致且重复同片只计一次",
+      "failure": "较旧版、同版缺片、同版冲突分别报告并拒绝交付",
+      "verification": "python3 -m tensorfrontier.demo shards",
+      "module_ids": [
+        "shards",
+        "assembly",
+        "counting",
+        "reference_counts",
+        "delivery"
+      ],
+      "steps": [
+        "Split a versioned factor relation into numbered, slice-owned shards.",
+        "Assemble versioned shards and classify stale, missing, conflicting and duplicate pieces.",
+        "Run exact integer inference after successful reassembly.",
+        "Confirm both complete shard layouts match the brute-force oracle coordinate-wise."
+      ]
+    },
+    {
+      "id": "witness_review",
+      "name": "见证作用域核验",
+      "entry": "tensorfrontier.witnesses:review",
+      "success": "同版同请求同坐标的见证逐因子重验通过",
+      "failure": "移用于其他请求、版本或坐标以及伪造令牌被拒绝",
+      "verification": "python3 -m tensorfrontier.demo witness_review",
+      "module_ids": [
+        "witnesses",
+        "digests",
+        "counting",
+        "candidate",
+        "planner"
+      ],
+      "steps": [
+        "Bind requests, versions and coordinates into tamper-evident witness tokens.",
+        "Re-review every factor point and the output coordinate against the same-version factors.",
+        "Reject cross-request, cross-version, cross-coordinate and forged witnesses.",
+        "Confirm every frontier plan yields the same exact counts with valid witnesses."
+      ]
+    },
+    {
+      "id": "byte_budget",
+      "name": "驻留字节容量账本",
+      "entry": "tensorfrontier.capacity:replay_byte_journal",
+      "success": "峰值驻留字节覆盖计数、见证核验与交付并可回放",
+      "failure": "低于最小可行预算或损坏账本被拒绝",
+      "verification": "python3 -m tensorfrontier.demo byte_budget",
+      "module_ids": [
+        "capacity",
+        "counting",
+        "metering",
+        "delivery"
+      ],
+      "steps": [
+        "Meter peak resident bytes with cached conservative object sizing.",
+        "Replay the byte journal to reconstruct the peak and drain the live set.",
+        "Probe the minimum feasible budget and prove one byte less fails.",
+        "Keep the original temporary slot budget enforced alongside the byte budget."
+      ]
     }
   ],
   "complexity": {
@@ -501,7 +704,12 @@
       "回放临时槽的占用",
       "追踪高阶共享轴",
       "验证命名轴合同",
-      "一元计划的分配决策"
+      "一元计划的分配决策",
+      "精确整数计数与逐因子见证",
+      "浮点不可区分的差一计数",
+      "版本化分片装配回执",
+      "见证作用域核验",
+      "驻留字节容量账本"
     ]
   }
 }

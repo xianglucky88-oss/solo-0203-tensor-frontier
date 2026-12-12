@@ -47,6 +47,26 @@
     {
       "workflow_id": "pass_through",
       "command": "python3 -m tensorfrontier.demo pass_through"
+    },
+    {
+      "workflow_id": "exact_counts",
+      "command": "python3 -m tensorfrontier.demo exact_counts"
+    },
+    {
+      "workflow_id": "indistinguishable_float",
+      "command": "python3 -m tensorfrontier.demo indistinguishable_float"
+    },
+    {
+      "workflow_id": "shards",
+      "command": "python3 -m tensorfrontier.demo shards"
+    },
+    {
+      "workflow_id": "witness_review",
+      "command": "python3 -m tensorfrontier.demo witness_review"
+    },
+    {
+      "workflow_id": "byte_budget",
+      "command": "python3 -m tensorfrontier.demo byte_budget"
     }
   ]
 }
