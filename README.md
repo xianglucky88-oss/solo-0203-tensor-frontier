@@ -44,3 +44,41 @@ assert result.temporary_peak == 2
 | `python3 -m tensorfrontier.demo pass_through` | 透传复用外部输入而转置按实际槽数计费 |
 
 每个命令以固定输入执行实际入口并检查结果，成功打印 `PASS`。目前以运行样例和算法参考器验证，完整测试套件延后建设。
+
+## 两阶段批推理（特征投影 + 得分）
+
+在既有 `compile` / `bind` / `run` 入口之上，`tensorfrontier` 提供按工单驱动的两阶段批推理。工单是一份自描述 JSON，公开精确输入、样本标识、输出轴、允许的设备布置与计划、各交接端存储格式（`f8` binary64、`f4` binary16，half-even 舍入）、临时字节额度与逐坐标容差，以及两种合法划批方式。
+
+```sh
+python3 -I tools/make_work_order.py
+python3 -I tools/acceptance.py
+```
+
+调用方在执行前即可取得额度内的合法计划；执行后收据按执行端给出可独立回放的临时驻留字节峰值（同端交接两端缓冲并存均计入，原始输入另列），并以工单原始精确输入的集中有理收缩为共同参考，给出两阶段实际保存/读回值与覆盖实际误差的逐坐标绝对误差区间，定位最早超差阶段。
+
+```python
+from tensorfrontier import (
+    certify_two_stage,
+    legal_plans,
+    load_two_stage_order,
+    run_two_stage,
+)
+
+order = load_two_stage_order("work_orders/two_stage_order.json")
+budgets = order.raw["byte_budgets"]
+for projection in legal_plans(order, budgets):
+    print(projection.placement_id, projection.within_budget)
+placement = order.placement("P2-split-f8-highpeak")
+receipts, ledger = run_two_stage(order, placement, budgets, order.batching[0])
+verdict = certify_two_stage(order, placement.placement_id, receipts, budgets)
+print(verdict.status)  # deliverable | over_quota | over_tolerance | undecided
+```
+
+裁决规则（核验方只计停止信号时已收到的有效回执，迟到回执不改变同一停止信号的结论）：
+
+- 全部布置证实超额：`capacity_insufficient`（容量不足）；
+- 已有布置证实在额度内，且其余未证实超额的布置全部证实超差：`precision_insufficient`（精度不足）；
+- 其余：`certification_pending`（认证未定）并列出未定布置。
+
+验收覆盖反转场景：逻辑槽位更少的候选因同端交接缓冲并存而超额，槽位更多但拆分到不同执行端的候选可以交付；同一批固定样本在两种划批方式与乱序回执下，投影与得分均按原样本标识和指定输出轴齐全交付，不漏交、不串位、不重复。
+

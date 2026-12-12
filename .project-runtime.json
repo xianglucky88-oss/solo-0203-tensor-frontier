@@ -6,8 +6,12 @@
     ".py"
   ],
   "testing": "deferred",
-  "build_command": "python3 -m compileall -q tensorfrontier",
+  "build_command": "python3 -m compileall -q tensorfrontier tools",
   "workflow_checks": [
+    {
+      "workflow_id": "two_stage_acceptance",
+      "command": "python3 -I tools/acceptance.py"
+    },
     {
       "workflow_id": "compile",
       "command": "python3 -m tensorfrontier.demo compile"
