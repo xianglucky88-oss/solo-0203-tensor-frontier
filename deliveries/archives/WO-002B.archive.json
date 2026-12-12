@@ -1,0 +1,1 @@
+{"base_version":"v0","format":"tensorfrontier.correction-archive/1","handover_digest":"sha256:c63dbc6c92a92b0068cbe205654135d3a9aff58118ee7d52d380ee02e5ace34a","order_id":"WO-002B","receipts":[{"coordinate":[0],"delta":1.0,"input_id":"B","order_id":"WO-002B","receipt_id":"R-N2-B","station":"station-b","version":"v1"}],"target_version":"v1"}

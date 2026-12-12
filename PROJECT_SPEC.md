@@ -22,6 +22,8 @@
 | `tensorfrontier.incidents:incidence` | 某共享轴仍在未读入的操作数时保留其变元 | 提前求和会丢失共同乘积 |
 | `tensorfrontier.network:compile` | 同名轴尺寸统一且输出轴存在 | 尺寸冲突和未知轴立即拒绝 |
 | `tensorfrontier.unary:plan` | 透传复用外部输入而转置按实际槽数计费 | 转置预算不足不能分配输出 |
+| `tensorfrontier.corrections:process_order` | 凭上一版交接档案与 delta-only 回执按原样本/输出轴交付新值及有符号变化；重送去重、跨站同坐标求和、冲突/待定分列、档案与驻留双上限分别举证 | 越权坐标、同身份异载荷冲突、待定版次、档案字节超限、验收进程驻留超限、来源摘要不符均按类别拒绝或单列，不得报成真实无变化 |
+| `tensorfrontier.correction_worker:run_acceptance_worker` | 隔离子进程用独立参考 oracle 重算集中结果并实测峰值驻留字节，按正常非零相对误差 1e-9、次正规一个最小间距核对 |  worker 失败或数值不一致即验收失败 |
 
 ## 模块职责
 
@@ -60,7 +62,12 @@
 | `tensorfrontier/unary.py` | Account for reducing or permuting a single input. | `plan` |
 | `tensorfrontier/validate.py` | Recompute structural and numeric plan invariants before execution. | `require` |
 | `tensorfrontier/volume.py` | Calculate scalar slot volume including scalar intermediates. | `slots` |
+| `tensorfrontier/corrections.py` | Delta-only additive correction delivery: work orders, handover archive, byte-counted archive receiver, receipt ledger, allowlist, coordinate aggregation, signed changes, limit evidence and two-distribution batch convergence. | `WorkOrder`, `CorrectionReceipt`, `HandoverArchive`, `process_order`, `process_batch`, `encode_archive`, `numeric_close` |
+| `tensorfrontier/correction_worker.py` | Isolated acceptance worker that recomputes the centralized corrected result with the one-shot reference oracle and meters peak resident bytes; parent-side subprocess launcher. | `accept_job`, `run_acceptance_worker`, `resident_peak_bytes` |
+| `tensorfrontier/correction_scenario.py` | Canonical independently checkable scenarios: mandatory single-input work order, nonlinear two-input joint-vs-separate case, both receipt distributions and every report category; writes `deliveries/`. | `run_demo`, `mandatory_network`, `nonlinear_network` |
+| `tensorfrontier/correction_cli.py` | `python -m tensorfrontier.correction_cli` command-line entry for the correction workflow. | `main` |
+| `tensorfrontier/correction.py` / `tensorfrontier/redelivery.py` | Compatibility re-export aliases for `tensorfrontier.corrections`. | re-exports |
 
 ## 验证边界
 
-本项目按 README 的本地命令验证输入、核心计算以及有限参考样例。完整测试套件延后建设。
+本项目按 README 的本地命令验证输入、核心计算以及有限参考样例。`tests/test_corrections.py` 以标准库 `unittest` 覆盖加性更正交付的全部合同（必交付单输入工单、两输入联合与单独变化交叉项、两种回执分配收敛、字节/驻留超限举证、重送去重、跨站求和、同版冲突、待定版次、舍入相同的微小变化与次正规容差、CLI 端到端），可用 `python3 -m unittest discover -s tests -v` 运行。完整测试套件其余部分延后建设。

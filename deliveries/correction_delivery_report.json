@@ -1,0 +1,1625 @@
+{
+  "archive_format": "tensorfrontier.correction-archive/1",
+  "distributions": {
+    "DIST-SPLIT": {
+      "centralized": {
+        "batch_id": "DIST-SPLIT",
+        "change_records": [
+          {
+            "change": 12.0,
+            "change_preserved": false,
+            "coordinate": [
+              0
+            ],
+            "new_value": 222.0,
+            "old_value": 210.0,
+            "rounded_equal": false,
+            "rounded_new": 222.0,
+            "rounded_old": 210.0
+          },
+          {
+            "change": 3.0,
+            "change_preserved": false,
+            "coordinate": [
+              1
+            ],
+            "new_value": 433.0,
+            "old_value": 430.0,
+            "rounded_equal": false,
+            "rounded_new": 433.0,
+            "rounded_old": 430.0
+          }
+        ],
+        "changes": [
+          12.0,
+          3.0
+        ],
+        "effective": [
+          {
+            "coordinate": [
+              0,
+              0
+            ],
+            "delta": 1.0,
+            "input_id": "A",
+            "receipt_ids": [
+              "R-N2-A"
+            ],
+            "stations": [
+              "station-a"
+            ]
+          },
+          {
+            "coordinate": [
+              0
+            ],
+            "delta": 1.0,
+            "input_id": "B",
+            "receipt_ids": [
+              "R-N2-B"
+            ],
+            "stations": [
+              "station-b"
+            ]
+          }
+        ],
+        "new_values": [
+          222.0,
+          433.0
+        ],
+        "numeric_verified": true,
+        "receipt_ids": [
+          "R-N2-A",
+          "R-N2-B"
+        ],
+        "worker_peak_rss_bytes": 18890752,
+        "worker_report": {
+          "change_records": [
+            {
+              "change": 12.0,
+              "change_preserved": false,
+              "coordinate": [
+                0
+              ],
+              "new_value": 222.0,
+              "old_value": 210.0,
+              "rounded_equal": false,
+              "rounded_new": 222.0,
+              "rounded_old": 210.0
+            },
+            {
+              "change": 3.0,
+              "change_preserved": false,
+              "coordinate": [
+                1
+              ],
+              "new_value": 433.0,
+              "old_value": 430.0,
+              "rounded_equal": false,
+              "rounded_new": 433.0,
+              "rounded_old": 430.0
+            }
+          ],
+          "changes": [
+            12.0,
+            3.0
+          ],
+          "effective": [
+            {
+              "coordinate": [
+                0,
+                0
+              ],
+              "delta": 1.0,
+              "input_id": "A"
+            },
+            {
+              "coordinate": [
+                0
+              ],
+              "delta": 1.0,
+              "input_id": "B"
+            }
+          ],
+          "new_values": [
+            222.0,
+            433.0
+          ],
+          "ok": true,
+          "output_axes": [
+            "s"
+          ],
+          "peak_rss_bytes": 18890752,
+          "rss_watermarks": {
+            "ru_maxrss_kb": 18448,
+            "vmhwm_kb": 14628
+          },
+          "worker_pid": 1135,
+          "worker_script": "/workspace/tensorfrontier/correction_worker.py"
+        }
+      }
+    },
+    "DIST-TOGETHER": {
+      "centralized": {
+        "batch_id": "DIST-TOGETHER",
+        "change_records": [
+          {
+            "change": 12.0,
+            "change_preserved": false,
+            "coordinate": [
+              0
+            ],
+            "new_value": 222.0,
+            "old_value": 210.0,
+            "rounded_equal": false,
+            "rounded_new": 222.0,
+            "rounded_old": 210.0
+          },
+          {
+            "change": 3.0,
+            "change_preserved": false,
+            "coordinate": [
+              1
+            ],
+            "new_value": 433.0,
+            "old_value": 430.0,
+            "rounded_equal": false,
+            "rounded_new": 433.0,
+            "rounded_old": 430.0
+          }
+        ],
+        "changes": [
+          12.0,
+          3.0
+        ],
+        "effective": [
+          {
+            "coordinate": [
+              0,
+              0
+            ],
+            "delta": 1.0,
+            "input_id": "A",
+            "receipt_ids": [
+              "R-N2-A"
+            ],
+            "stations": [
+              "station-a"
+            ]
+          },
+          {
+            "coordinate": [
+              0
+            ],
+            "delta": 1.0,
+            "input_id": "B",
+            "receipt_ids": [
+              "R-N2-B"
+            ],
+            "stations": [
+              "station-b"
+            ]
+          }
+        ],
+        "new_values": [
+          222.0,
+          433.0
+        ],
+        "numeric_verified": true,
+        "receipt_ids": [
+          "R-N2-A",
+          "R-N2-B"
+        ],
+        "worker_peak_rss_bytes": 18890752,
+        "worker_report": {
+          "change_records": [
+            {
+              "change": 12.0,
+              "change_preserved": false,
+              "coordinate": [
+                0
+              ],
+              "new_value": 222.0,
+              "old_value": 210.0,
+              "rounded_equal": false,
+              "rounded_new": 222.0,
+              "rounded_old": 210.0
+            },
+            {
+              "change": 3.0,
+              "change_preserved": false,
+              "coordinate": [
+                1
+              ],
+              "new_value": 433.0,
+              "old_value": 430.0,
+              "rounded_equal": false,
+              "rounded_new": 433.0,
+              "rounded_old": 430.0
+            }
+          ],
+          "changes": [
+            12.0,
+            3.0
+          ],
+          "effective": [
+            {
+              "coordinate": [
+                0,
+                0
+              ],
+              "delta": 1.0,
+              "input_id": "A"
+            },
+            {
+              "coordinate": [
+                0
+              ],
+              "delta": 1.0,
+              "input_id": "B"
+            }
+          ],
+          "new_values": [
+            222.0,
+            433.0
+          ],
+          "ok": true,
+          "output_axes": [
+            "s"
+          ],
+          "peak_rss_bytes": 18890752,
+          "rss_watermarks": {
+            "ru_maxrss_kb": 18448,
+            "vmhwm_kb": 14616
+          },
+          "worker_pid": 1132,
+          "worker_script": "/workspace/tensorfrontier/correction_worker.py"
+        }
+      }
+    }
+  },
+  "format": "tensorfrontier.correction-delivery-report/1",
+  "orders": {
+    "WO-001": {
+      "applicable": [
+        {
+          "coordinate": [
+            0,
+            0
+          ],
+          "delta": 0.5,
+          "input_id": "F",
+          "order_id": "WO-001",
+          "receipt_id": "R-WO1-001",
+          "station": "station-f-01",
+          "version": "v1"
+        }
+      ],
+      "archive_digest": "sha256:4e2e1075a6af826bbd1a44c3ea893c029bde016f37777e1732832ec600eccda0",
+      "archive_overrun": null,
+      "conflicts": [],
+      "counts": {
+        "applicable": 1,
+        "archive_bytes": 348,
+        "conflicts": 0,
+        "duplicates": 0,
+        "pending": 0,
+        "receipts": 1,
+        "rejected": 0
+      },
+      "deliverable": true,
+      "delivery": {
+        "applied_receipt_ids": [
+          "R-WO1-001"
+        ],
+        "applied_stations": [
+          "station-f-01"
+        ],
+        "archive_bytes": 348,
+        "change_records": [
+          {
+            "change": 0.5,
+            "change_preserved": false,
+            "coordinate": [
+              0
+            ],
+            "new_value": 3.5,
+            "old_value": 3.0,
+            "rounded_equal": false,
+            "rounded_new": 3.5,
+            "rounded_old": 3.0
+          },
+          {
+            "change": 0.0,
+            "change_preserved": false,
+            "coordinate": [
+              1
+            ],
+            "new_value": 7.0,
+            "old_value": 7.0,
+            "rounded_equal": true,
+            "rounded_new": 7.0,
+            "rounded_old": 7.0
+          }
+        ],
+        "changes": [
+          0.5,
+          0.0
+        ],
+        "effective": [
+          {
+            "coordinate": [
+              0,
+              0
+            ],
+            "delta": 0.5,
+            "input_id": "F",
+            "receipt_ids": [
+              "R-WO1-001"
+            ],
+            "stations": [
+              "station-f-01"
+            ]
+          }
+        ],
+        "new_values": [
+          3.5,
+          7.0
+        ],
+        "numeric_verified": true,
+        "old_values": [
+          3.0,
+          7.0
+        ],
+        "order_id": "WO-001",
+        "output_axes": [
+          "s"
+        ],
+        "output_shape": [
+          2
+        ],
+        "parent_peak_slots": 2,
+        "parent_work": 4,
+        "rel_tol": 1e-09,
+        "resend_count": 0,
+        "version": "v1",
+        "worker_peak_rss_bytes": 18890752
+      },
+      "duplicates": [],
+      "order_id": "WO-001",
+      "pending": [],
+      "received_bytes": 348,
+      "rejected": [],
+      "resident_overrun": null,
+      "sources_verified": true,
+      "status": "delivered",
+      "worker_error": null
+    },
+    "WO-001-resend": {
+      "applicable": [],
+      "archive_digest": "sha256:4e2e1075a6af826bbd1a44c3ea893c029bde016f37777e1732832ec600eccda0",
+      "archive_overrun": null,
+      "conflicts": [],
+      "counts": {
+        "applicable": 0,
+        "archive_bytes": 348,
+        "conflicts": 0,
+        "duplicates": 1,
+        "pending": 0,
+        "receipts": 1,
+        "rejected": 0
+      },
+      "deliverable": false,
+      "delivery": null,
+      "duplicates": [
+        {
+          "code": "resend_counted_once",
+          "detail": "identical resubmission; identity already applied, counted once",
+          "receipt_id": "R-WO1-001",
+          "station": "station-f-01"
+        }
+      ],
+      "order_id": "WO-001",
+      "pending": [],
+      "received_bytes": 348,
+      "rejected": [],
+      "resident_overrun": null,
+      "sources_verified": true,
+      "status": "duplicate_resend",
+      "worker_error": null
+    },
+    "WO-002A": {
+      "applicable": [
+        {
+          "coordinate": [
+            0,
+            0
+          ],
+          "delta": 1.0,
+          "input_id": "A",
+          "order_id": "WO-002A",
+          "receipt_id": "R-N2-A",
+          "station": "station-a",
+          "version": "v1"
+        }
+      ],
+      "archive_digest": "sha256:709d0ebeba4e1c6670927005c9bdcb364c91d944cbb17433e18178701c6acd52",
+      "archive_overrun": null,
+      "conflicts": [],
+      "counts": {
+        "applicable": 1,
+        "archive_bytes": 344,
+        "conflicts": 0,
+        "duplicates": 0,
+        "pending": 0,
+        "receipts": 1,
+        "rejected": 0
+      },
+      "deliverable": true,
+      "delivery": {
+        "applied_receipt_ids": [
+          "R-N2-A"
+        ],
+        "applied_stations": [
+          "station-a"
+        ],
+        "archive_bytes": 344,
+        "change_records": [
+          {
+            "change": 10.0,
+            "change_preserved": false,
+            "coordinate": [
+              0
+            ],
+            "new_value": 220.0,
+            "old_value": 210.0,
+            "rounded_equal": false,
+            "rounded_new": 220.0,
+            "rounded_old": 210.0
+          },
+          {
+            "change": 0.0,
+            "change_preserved": false,
+            "coordinate": [
+              1
+            ],
+            "new_value": 430.0,
+            "old_value": 430.0,
+            "rounded_equal": true,
+            "rounded_new": 430.0,
+            "rounded_old": 430.0
+          }
+        ],
+        "changes": [
+          10.0,
+          0.0
+        ],
+        "effective": [
+          {
+            "coordinate": [
+              0,
+              0
+            ],
+            "delta": 1.0,
+            "input_id": "A",
+            "receipt_ids": [
+              "R-N2-A"
+            ],
+            "stations": [
+              "station-a"
+            ]
+          }
+        ],
+        "new_values": [
+          220.0,
+          430.0
+        ],
+        "numeric_verified": true,
+        "old_values": [
+          210.0,
+          430.0
+        ],
+        "order_id": "WO-002A",
+        "output_axes": [
+          "s"
+        ],
+        "output_shape": [
+          2
+        ],
+        "parent_peak_slots": 2,
+        "parent_work": 4,
+        "rel_tol": 1e-09,
+        "resend_count": 0,
+        "version": "v1",
+        "worker_peak_rss_bytes": 18890752
+      },
+      "duplicates": [],
+      "order_id": "WO-002A",
+      "pending": [],
+      "received_bytes": 344,
+      "rejected": [],
+      "resident_overrun": null,
+      "sources_verified": true,
+      "status": "delivered",
+      "worker_error": null
+    },
+    "WO-002B": {
+      "applicable": [
+        {
+          "coordinate": [
+            0
+          ],
+          "delta": 1.0,
+          "input_id": "B",
+          "order_id": "WO-002B",
+          "receipt_id": "R-N2-B",
+          "station": "station-b",
+          "version": "v1"
+        }
+      ],
+      "archive_digest": "sha256:c2411c94f539c3cb0c99627d19d0dd3bb0193dd6b381d138dce30b59d646db8d",
+      "archive_overrun": null,
+      "conflicts": [],
+      "counts": {
+        "applicable": 1,
+        "archive_bytes": 342,
+        "conflicts": 0,
+        "duplicates": 0,
+        "pending": 0,
+        "receipts": 1,
+        "rejected": 0
+      },
+      "deliverable": true,
+      "delivery": {
+        "applied_receipt_ids": [
+          "R-N2-B"
+        ],
+        "applied_stations": [
+          "station-b"
+        ],
+        "archive_bytes": 342,
+        "change_records": [
+          {
+            "change": 1.0,
+            "change_preserved": false,
+            "coordinate": [
+              0
+            ],
+            "new_value": 211.0,
+            "old_value": 210.0,
+            "rounded_equal": false,
+            "rounded_new": 211.0,
+            "rounded_old": 210.0
+          },
+          {
+            "change": 3.0,
+            "change_preserved": false,
+            "coordinate": [
+              1
+            ],
+            "new_value": 433.0,
+            "old_value": 430.0,
+            "rounded_equal": false,
+            "rounded_new": 433.0,
+            "rounded_old": 430.0
+          }
+        ],
+        "changes": [
+          1.0,
+          3.0
+        ],
+        "effective": [
+          {
+            "coordinate": [
+              0
+            ],
+            "delta": 1.0,
+            "input_id": "B",
+            "receipt_ids": [
+              "R-N2-B"
+            ],
+            "stations": [
+              "station-b"
+            ]
+          }
+        ],
+        "new_values": [
+          211.0,
+          433.0
+        ],
+        "numeric_verified": true,
+        "old_values": [
+          210.0,
+          430.0
+        ],
+        "order_id": "WO-002B",
+        "output_axes": [
+          "s"
+        ],
+        "output_shape": [
+          2
+        ],
+        "parent_peak_slots": 2,
+        "parent_work": 4,
+        "rel_tol": 1e-09,
+        "resend_count": 0,
+        "version": "v1",
+        "worker_peak_rss_bytes": 18890752
+      },
+      "duplicates": [],
+      "order_id": "WO-002B",
+      "pending": [],
+      "received_bytes": 342,
+      "rejected": [],
+      "resident_overrun": null,
+      "sources_verified": true,
+      "status": "delivered",
+      "worker_error": null
+    },
+    "WO-002T": {
+      "applicable": [
+        {
+          "coordinate": [
+            0,
+            0
+          ],
+          "delta": 1.0,
+          "input_id": "A",
+          "order_id": "WO-002T",
+          "receipt_id": "R-N2-A",
+          "station": "station-a",
+          "version": "v1"
+        },
+        {
+          "coordinate": [
+            0
+          ],
+          "delta": 1.0,
+          "input_id": "B",
+          "order_id": "WO-002T",
+          "receipt_id": "R-N2-B",
+          "station": "station-b",
+          "version": "v1"
+        }
+      ],
+      "archive_digest": "sha256:2ebdead73ba889d5a352ec7eac75eb2dd00680f492b5be1404167129c6404d81",
+      "archive_overrun": null,
+      "conflicts": [],
+      "counts": {
+        "applicable": 2,
+        "archive_bytes": 470,
+        "conflicts": 0,
+        "duplicates": 0,
+        "pending": 0,
+        "receipts": 2,
+        "rejected": 0
+      },
+      "deliverable": true,
+      "delivery": {
+        "applied_receipt_ids": [
+          "R-N2-A",
+          "R-N2-B"
+        ],
+        "applied_stations": [
+          "station-a",
+          "station-b"
+        ],
+        "archive_bytes": 470,
+        "change_records": [
+          {
+            "change": 12.0,
+            "change_preserved": false,
+            "coordinate": [
+              0
+            ],
+            "new_value": 222.0,
+            "old_value": 210.0,
+            "rounded_equal": false,
+            "rounded_new": 222.0,
+            "rounded_old": 210.0
+          },
+          {
+            "change": 3.0,
+            "change_preserved": false,
+            "coordinate": [
+              1
+            ],
+            "new_value": 433.0,
+            "old_value": 430.0,
+            "rounded_equal": false,
+            "rounded_new": 433.0,
+            "rounded_old": 430.0
+          }
+        ],
+        "changes": [
+          12.0,
+          3.0
+        ],
+        "effective": [
+          {
+            "coordinate": [
+              0,
+              0
+            ],
+            "delta": 1.0,
+            "input_id": "A",
+            "receipt_ids": [
+              "R-N2-A"
+            ],
+            "stations": [
+              "station-a"
+            ]
+          },
+          {
+            "coordinate": [
+              0
+            ],
+            "delta": 1.0,
+            "input_id": "B",
+            "receipt_ids": [
+              "R-N2-B"
+            ],
+            "stations": [
+              "station-b"
+            ]
+          }
+        ],
+        "new_values": [
+          222.0,
+          433.0
+        ],
+        "numeric_verified": true,
+        "old_values": [
+          210.0,
+          430.0
+        ],
+        "order_id": "WO-002T",
+        "output_axes": [
+          "s"
+        ],
+        "output_shape": [
+          2
+        ],
+        "parent_peak_slots": 2,
+        "parent_work": 4,
+        "rel_tol": 1e-09,
+        "resend_count": 0,
+        "version": "v1",
+        "worker_peak_rss_bytes": 18890752
+      },
+      "duplicates": [],
+      "order_id": "WO-002T",
+      "pending": [],
+      "received_bytes": 470,
+      "rejected": [],
+      "resident_overrun": null,
+      "sources_verified": true,
+      "status": "delivered",
+      "worker_error": null
+    },
+    "WO-003": {
+      "applicable": [],
+      "archive_digest": "sha256:b93d9b8f68e63b29de16d3263ec8331dd28413546d72e3c1e7e7c81706919d88",
+      "archive_overrun": {
+        "basis": "receiver counted 469 received archive bytes (sha256=sha256:b93d9b8f68e63b29de16d3263ec8331dd28413546d72e3c1e7e7c81706919d88); registered cap is 128 bytes",
+        "excess": 341,
+        "kind": "archive_bytes",
+        "limit": 128,
+        "measured": 469
+      },
+      "conflicts": [],
+      "counts": {
+        "archive_bytes": 469,
+        "receipts": 2
+      },
+      "deliverable": false,
+      "delivery": null,
+      "duplicates": [],
+      "order_id": "WO-003",
+      "pending": [],
+      "received_bytes": 469,
+      "rejected": [],
+      "resident_overrun": null,
+      "sources_verified": true,
+      "status": "archive_over_limit",
+      "worker_error": null
+    },
+    "WO-004": {
+      "applicable": [
+        {
+          "coordinate": [
+            0,
+            1
+          ],
+          "delta": 0.25,
+          "input_id": "F",
+          "order_id": "WO-004",
+          "receipt_id": "R-RSS-1",
+          "station": "station-rss",
+          "version": "v1"
+        }
+      ],
+      "archive_digest": "sha256:981f8fc200181a5c935b7ecdc76114967375334a53dd9864a309e1cb0da17380",
+      "archive_overrun": null,
+      "conflicts": [],
+      "counts": {
+        "applicable": 1,
+        "archive_bytes": 346,
+        "conflicts": 0,
+        "duplicates": 0,
+        "pending": 0,
+        "receipts": 1,
+        "rejected": 0
+      },
+      "deliverable": false,
+      "delivery": {
+        "applied_receipt_ids": [
+          "R-RSS-1"
+        ],
+        "applied_stations": [
+          "station-rss"
+        ],
+        "archive_bytes": 346,
+        "change_records": [
+          {
+            "change": 0.25,
+            "change_preserved": false,
+            "coordinate": [
+              0
+            ],
+            "new_value": 3.25,
+            "old_value": 3.0,
+            "rounded_equal": false,
+            "rounded_new": 3.25,
+            "rounded_old": 3.0
+          },
+          {
+            "change": 0.0,
+            "change_preserved": false,
+            "coordinate": [
+              1
+            ],
+            "new_value": 7.0,
+            "old_value": 7.0,
+            "rounded_equal": true,
+            "rounded_new": 7.0,
+            "rounded_old": 7.0
+          }
+        ],
+        "changes": [
+          0.25,
+          0.0
+        ],
+        "effective": [
+          {
+            "coordinate": [
+              0,
+              1
+            ],
+            "delta": 0.25,
+            "input_id": "F",
+            "receipt_ids": [
+              "R-RSS-1"
+            ],
+            "stations": [
+              "station-rss"
+            ]
+          }
+        ],
+        "new_values": [
+          3.25,
+          7.0
+        ],
+        "numeric_verified": true,
+        "old_values": [
+          3.0,
+          7.0
+        ],
+        "order_id": "WO-004",
+        "output_axes": [
+          "s"
+        ],
+        "output_shape": [
+          2
+        ],
+        "parent_peak_slots": 2,
+        "parent_work": 4,
+        "rel_tol": 1e-09,
+        "resend_count": 0,
+        "version": "v1",
+        "worker_peak_rss_bytes": 19025920
+      },
+      "duplicates": [],
+      "order_id": "WO-004",
+      "pending": [],
+      "received_bytes": 346,
+      "rejected": [],
+      "resident_overrun": {
+        "basis": "independent acceptance worker peak resident set measured 19025920 bytes (ru_maxrss/VmHWM watermark); registered cap is 262144 bytes",
+        "excess": 18763776,
+        "kind": "worker_resident_bytes",
+        "limit": 262144,
+        "measured": 19025920
+      },
+      "sources_verified": true,
+      "status": "worker_resident_over_limit",
+      "worker_error": null
+    },
+    "WO-005": {
+      "applicable": [],
+      "archive_digest": "sha256:7711e036d4a9b1ed58df63138bcf3587ba4e7b41cc97a1db9c5cff8b9cfde3bd",
+      "archive_overrun": null,
+      "conflicts": [],
+      "counts": {
+        "applicable": 0,
+        "archive_bytes": 478,
+        "conflicts": 0,
+        "duplicates": 0,
+        "pending": 2,
+        "receipts": 2,
+        "rejected": 0
+      },
+      "deliverable": false,
+      "delivery": null,
+      "duplicates": [],
+      "order_id": "WO-005",
+      "pending": [
+        {
+          "code": "pending_version",
+          "detail": "version stamp None is not finalized; held separately",
+          "receipt_id": "R-PEND-1",
+          "station": "station-p"
+        },
+        {
+          "code": "pending_version",
+          "detail": "version stamp 'pending' is not finalized; held separately",
+          "receipt_id": "R-PEND-2",
+          "station": "station-p"
+        }
+      ],
+      "received_bytes": 478,
+      "rejected": [],
+      "resident_overrun": null,
+      "sources_verified": true,
+      "status": "pending_version",
+      "worker_error": null
+    },
+    "WO-006": {
+      "applicable": [],
+      "archive_digest": "sha256:5a9f6d36ea95b6d39ead127b7ec720c6168ccc886abab4c657c0db0835f47636",
+      "archive_overrun": null,
+      "conflicts": [
+        {
+          "code": "same_version_receipt_conflict",
+          "detail": "receipt id 'R-CONF-1' was delivered with different payload digests in version 'v1'; all copies excluded from aggregation",
+          "receipt_id": "R-CONF-1",
+          "station": "station-c"
+        }
+      ],
+      "counts": {
+        "applicable": 0,
+        "archive_bytes": 473,
+        "conflicts": 1,
+        "duplicates": 0,
+        "pending": 0,
+        "receipts": 2,
+        "rejected": 0
+      },
+      "deliverable": false,
+      "delivery": null,
+      "duplicates": [],
+      "order_id": "WO-006",
+      "pending": [],
+      "received_bytes": 473,
+      "rejected": [],
+      "resident_overrun": null,
+      "sources_verified": true,
+      "status": "same_version_conflict",
+      "worker_error": null
+    },
+    "WO-007": {
+      "applicable": [
+        {
+          "coordinate": [
+            0,
+            0
+          ],
+          "delta": 0.2,
+          "input_id": "F",
+          "order_id": "WO-007",
+          "receipt_id": "R-SUM-1",
+          "station": "station-x",
+          "version": "v1"
+        },
+        {
+          "coordinate": [
+            0,
+            0
+          ],
+          "delta": 0.3,
+          "input_id": "F",
+          "order_id": "WO-007",
+          "receipt_id": "R-SUM-2",
+          "station": "station-y",
+          "version": "v1"
+        }
+      ],
+      "archive_digest": "sha256:ee1df8f925ef9e411835d132e505a2c58e43cd78aa5ec7287a76c267c8cfe0b2",
+      "archive_overrun": null,
+      "conflicts": [],
+      "counts": {
+        "applicable": 2,
+        "archive_bytes": 599,
+        "conflicts": 0,
+        "duplicates": 1,
+        "pending": 0,
+        "receipts": 3,
+        "rejected": 0
+      },
+      "deliverable": true,
+      "delivery": {
+        "applied_receipt_ids": [
+          "R-SUM-1",
+          "R-SUM-2"
+        ],
+        "applied_stations": [
+          "station-x",
+          "station-y"
+        ],
+        "archive_bytes": 599,
+        "change_records": [
+          {
+            "change": 0.5,
+            "change_preserved": false,
+            "coordinate": [
+              0
+            ],
+            "new_value": 3.5,
+            "old_value": 3.0,
+            "rounded_equal": false,
+            "rounded_new": 3.5,
+            "rounded_old": 3.0
+          },
+          {
+            "change": 0.0,
+            "change_preserved": false,
+            "coordinate": [
+              1
+            ],
+            "new_value": 7.0,
+            "old_value": 7.0,
+            "rounded_equal": true,
+            "rounded_new": 7.0,
+            "rounded_old": 7.0
+          }
+        ],
+        "changes": [
+          0.5,
+          0.0
+        ],
+        "effective": [
+          {
+            "coordinate": [
+              0,
+              0
+            ],
+            "delta": 0.5,
+            "input_id": "F",
+            "receipt_ids": [
+              "R-SUM-1",
+              "R-SUM-2"
+            ],
+            "stations": [
+              "station-x",
+              "station-y"
+            ]
+          }
+        ],
+        "new_values": [
+          3.5,
+          7.0
+        ],
+        "numeric_verified": true,
+        "old_values": [
+          3.0,
+          7.0
+        ],
+        "order_id": "WO-007",
+        "output_axes": [
+          "s"
+        ],
+        "output_shape": [
+          2
+        ],
+        "parent_peak_slots": 2,
+        "parent_work": 4,
+        "rel_tol": 1e-09,
+        "resend_count": 1,
+        "version": "v1",
+        "worker_peak_rss_bytes": 19025920
+      },
+      "duplicates": [
+        {
+          "code": "resend_counted_once",
+          "detail": "identical resubmission; identity already applied, counted once",
+          "receipt_id": "R-SUM-1",
+          "station": "station-x"
+        }
+      ],
+      "order_id": "WO-007",
+      "pending": [],
+      "received_bytes": 599,
+      "rejected": [],
+      "resident_overrun": null,
+      "sources_verified": true,
+      "status": "delivered",
+      "worker_error": null
+    },
+    "WO-008": {
+      "applicable": [
+        {
+          "coordinate": [
+            1,
+            1
+          ],
+          "delta": 9.313225746154785e-10,
+          "input_id": "F",
+          "order_id": "WO-008",
+          "receipt_id": "R-ROUND-UP",
+          "station": "station-tiny",
+          "version": "v1"
+        }
+      ],
+      "archive_digest": "sha256:bd68023cdf8b591b0c24b1f69b7d1a8858e9f08aacc64e0dcd4633a223d1677a",
+      "archive_overrun": null,
+      "conflicts": [],
+      "counts": {
+        "applicable": 1,
+        "archive_bytes": 367,
+        "conflicts": 0,
+        "duplicates": 0,
+        "pending": 0,
+        "receipts": 1,
+        "rejected": 0
+      },
+      "deliverable": true,
+      "delivery": {
+        "applied_receipt_ids": [
+          "R-ROUND-UP"
+        ],
+        "applied_stations": [
+          "station-tiny"
+        ],
+        "archive_bytes": 367,
+        "change_records": [
+          {
+            "change": 0.0,
+            "change_preserved": false,
+            "coordinate": [
+              0
+            ],
+            "new_value": 3.0,
+            "old_value": 3.0,
+            "rounded_equal": true,
+            "rounded_new": 3.0,
+            "rounded_old": 3.0
+          },
+          {
+            "change": 9.313225746154785e-10,
+            "change_preserved": true,
+            "coordinate": [
+              1
+            ],
+            "new_value": 7.000000000931323,
+            "old_value": 7.0,
+            "rounded_equal": true,
+            "rounded_new": 7.0,
+            "rounded_old": 7.0
+          }
+        ],
+        "changes": [
+          0.0,
+          9.313225746154785e-10
+        ],
+        "effective": [
+          {
+            "coordinate": [
+              1,
+              1
+            ],
+            "delta": 9.313225746154785e-10,
+            "input_id": "F",
+            "receipt_ids": [
+              "R-ROUND-UP"
+            ],
+            "stations": [
+              "station-tiny"
+            ]
+          }
+        ],
+        "new_values": [
+          3.0,
+          7.000000000931323
+        ],
+        "numeric_verified": true,
+        "old_values": [
+          3.0,
+          7.0
+        ],
+        "order_id": "WO-008",
+        "output_axes": [
+          "s"
+        ],
+        "output_shape": [
+          2
+        ],
+        "parent_peak_slots": 2,
+        "parent_work": 4,
+        "rel_tol": 1e-09,
+        "resend_count": 0,
+        "version": "v1",
+        "worker_peak_rss_bytes": 19025920
+      },
+      "duplicates": [],
+      "order_id": "WO-008",
+      "pending": [],
+      "received_bytes": 367,
+      "rejected": [],
+      "resident_overrun": null,
+      "sources_verified": true,
+      "status": "delivered",
+      "worker_error": null
+    },
+    "WO-009": {
+      "applicable": [
+        {
+          "coordinate": [
+            1,
+            1
+          ],
+          "delta": -9.313225746154785e-10,
+          "input_id": "F",
+          "order_id": "WO-009",
+          "receipt_id": "R-ROUND-DOWN",
+          "station": "station-tiny",
+          "version": "v1"
+        }
+      ],
+      "archive_digest": "sha256:5c9dab419d6a34259f72445981683349e5fe7a60da1d4214b13987c9cf59d6b2",
+      "archive_overrun": null,
+      "conflicts": [],
+      "counts": {
+        "applicable": 1,
+        "archive_bytes": 370,
+        "conflicts": 0,
+        "duplicates": 0,
+        "pending": 0,
+        "receipts": 1,
+        "rejected": 0
+      },
+      "deliverable": true,
+      "delivery": {
+        "applied_receipt_ids": [
+          "R-ROUND-DOWN"
+        ],
+        "applied_stations": [
+          "station-tiny"
+        ],
+        "archive_bytes": 370,
+        "change_records": [
+          {
+            "change": 0.0,
+            "change_preserved": false,
+            "coordinate": [
+              0
+            ],
+            "new_value": 3.0,
+            "old_value": 3.0,
+            "rounded_equal": true,
+            "rounded_new": 3.0,
+            "rounded_old": 3.0
+          },
+          {
+            "change": -9.313225746154785e-10,
+            "change_preserved": true,
+            "coordinate": [
+              1
+            ],
+            "new_value": 6.999999999068677,
+            "old_value": 7.0,
+            "rounded_equal": true,
+            "rounded_new": 7.0,
+            "rounded_old": 7.0
+          }
+        ],
+        "changes": [
+          0.0,
+          -9.313225746154785e-10
+        ],
+        "effective": [
+          {
+            "coordinate": [
+              1,
+              1
+            ],
+            "delta": -9.313225746154785e-10,
+            "input_id": "F",
+            "receipt_ids": [
+              "R-ROUND-DOWN"
+            ],
+            "stations": [
+              "station-tiny"
+            ]
+          }
+        ],
+        "new_values": [
+          3.0,
+          6.999999999068677
+        ],
+        "numeric_verified": true,
+        "old_values": [
+          3.0,
+          7.0
+        ],
+        "order_id": "WO-009",
+        "output_axes": [
+          "s"
+        ],
+        "output_shape": [
+          2
+        ],
+        "parent_peak_slots": 2,
+        "parent_work": 4,
+        "rel_tol": 1e-09,
+        "resend_count": 0,
+        "version": "v1",
+        "worker_peak_rss_bytes": 19025920
+      },
+      "duplicates": [],
+      "order_id": "WO-009",
+      "pending": [],
+      "received_bytes": 370,
+      "rejected": [],
+      "resident_overrun": null,
+      "sources_verified": true,
+      "status": "delivered",
+      "worker_error": null
+    }
+  },
+  "work_orders": {
+    "WO-001": {
+      "allowed": {
+        "F": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "archive_byte_limit": 4096,
+      "base_version": "v0",
+      "handover_digest": "sha256:c51c7ff1d3414c67856cf535ac7121f11dc2512ab38d77bf3eebd76ac29fda88",
+      "mandatory_single_input_load": {
+        "archive_byte_limit": 4096,
+        "coordinates": [
+          [
+            0,
+            0
+          ]
+        ],
+        "description": "mandatory independently checkable single-input deliverable",
+        "input_id": "F",
+        "payload_bytes": 348,
+        "receipt_count": 1,
+        "worker_rss_limit": 33554432
+      },
+      "name": "mandatory single-input correction",
+      "order_id": "WO-001",
+      "publish_ndigits": 6,
+      "target_version": "v1",
+      "worker_rss_limit": 33554432
+    },
+    "WO-002A": {
+      "allowed": {
+        "A": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "archive_byte_limit": 8192,
+      "base_version": "v0",
+      "handover_digest": "sha256:c63dbc6c92a92b0068cbe205654135d3a9aff58118ee7d52d380ee02e5ace34a",
+      "mandatory_single_input_load": null,
+      "name": "distribution 2a: A correction archive",
+      "order_id": "WO-002A",
+      "publish_ndigits": 9,
+      "target_version": "v1",
+      "worker_rss_limit": 33554432
+    },
+    "WO-002B": {
+      "allowed": {
+        "B": [
+          [
+            0
+          ]
+        ]
+      },
+      "archive_byte_limit": 8192,
+      "base_version": "v0",
+      "handover_digest": "sha256:c63dbc6c92a92b0068cbe205654135d3a9aff58118ee7d52d380ee02e5ace34a",
+      "mandatory_single_input_load": null,
+      "name": "distribution 2b: B correction archive",
+      "order_id": "WO-002B",
+      "publish_ndigits": 9,
+      "target_version": "v1",
+      "worker_rss_limit": 33554432
+    },
+    "WO-002T": {
+      "allowed": {
+        "A": [
+          [
+            0,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0
+          ]
+        ]
+      },
+      "archive_byte_limit": 8192,
+      "base_version": "v0",
+      "handover_digest": "sha256:c63dbc6c92a92b0068cbe205654135d3a9aff58118ee7d52d380ee02e5ace34a",
+      "mandatory_single_input_load": null,
+      "name": "distribution 1: one combined archive",
+      "order_id": "WO-002T",
+      "publish_ndigits": 9,
+      "target_version": "v1",
+      "worker_rss_limit": 33554432
+    },
+    "WO-003": {
+      "allowed": {
+        "F": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "archive_byte_limit": 128,
+      "base_version": "v0",
+      "handover_digest": "sha256:c51c7ff1d3414c67856cf535ac7121f11dc2512ab38d77bf3eebd76ac29fda88",
+      "mandatory_single_input_load": null,
+      "name": "",
+      "order_id": "WO-003",
+      "publish_ndigits": 6,
+      "target_version": "v1",
+      "worker_rss_limit": 33554432
+    },
+    "WO-004": {
+      "allowed": {
+        "F": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "archive_byte_limit": 8192,
+      "base_version": "v0",
+      "handover_digest": "sha256:c51c7ff1d3414c67856cf535ac7121f11dc2512ab38d77bf3eebd76ac29fda88",
+      "mandatory_single_input_load": null,
+      "name": "",
+      "order_id": "WO-004",
+      "publish_ndigits": 6,
+      "target_version": "v1",
+      "worker_rss_limit": 262144
+    },
+    "WO-005": {
+      "allowed": {
+        "F": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "archive_byte_limit": 8192,
+      "base_version": "v0",
+      "handover_digest": "sha256:c51c7ff1d3414c67856cf535ac7121f11dc2512ab38d77bf3eebd76ac29fda88",
+      "mandatory_single_input_load": null,
+      "name": "",
+      "order_id": "WO-005",
+      "publish_ndigits": 6,
+      "target_version": "v1",
+      "worker_rss_limit": 33554432
+    },
+    "WO-006": {
+      "allowed": {
+        "F": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "archive_byte_limit": 8192,
+      "base_version": "v0",
+      "handover_digest": "sha256:c51c7ff1d3414c67856cf535ac7121f11dc2512ab38d77bf3eebd76ac29fda88",
+      "mandatory_single_input_load": null,
+      "name": "",
+      "order_id": "WO-006",
+      "publish_ndigits": 6,
+      "target_version": "v1",
+      "worker_rss_limit": 33554432
+    },
+    "WO-007": {
+      "allowed": {
+        "F": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "archive_byte_limit": 8192,
+      "base_version": "v0",
+      "handover_digest": "sha256:c51c7ff1d3414c67856cf535ac7121f11dc2512ab38d77bf3eebd76ac29fda88",
+      "mandatory_single_input_load": null,
+      "name": "two stations one coordinate plus inline resend",
+      "order_id": "WO-007",
+      "publish_ndigits": 9,
+      "target_version": "v1",
+      "worker_rss_limit": 33554432
+    },
+    "WO-008": {
+      "allowed": {
+        "F": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "archive_byte_limit": 8192,
+      "base_version": "v0",
+      "handover_digest": "sha256:c51c7ff1d3414c67856cf535ac7121f11dc2512ab38d77bf3eebd76ac29fda88",
+      "mandatory_single_input_load": null,
+      "name": "",
+      "order_id": "WO-008",
+      "publish_ndigits": 6,
+      "target_version": "v1",
+      "worker_rss_limit": 33554432
+    },
+    "WO-009": {
+      "allowed": {
+        "F": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "archive_byte_limit": 8192,
+      "base_version": "v0",
+      "handover_digest": "sha256:c51c7ff1d3414c67856cf535ac7121f11dc2512ab38d77bf3eebd76ac29fda88",
+      "mandatory_single_input_load": null,
+      "name": "",
+      "order_id": "WO-009",
+      "publish_ndigits": 6,
+      "target_version": "v1",
+      "worker_rss_limit": 33554432
+    }
+  }
+}

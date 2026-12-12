@@ -1,0 +1,33 @@
+{
+  "geometry": {
+    "inputs": [
+      {
+        "axes": [
+          "s",
+          "f"
+        ],
+        "input_id": "F",
+        "shape": [
+          2,
+          2
+        ]
+      }
+    ],
+    "output": [
+      "s"
+    ]
+  },
+  "kind": "tensorfrontier.handover-archive/1",
+  "note": "previous version batch inference delivery",
+  "order_id": "BATCH-MANDATORY-001",
+  "plan_peak_slots": 2,
+  "published_values": [
+    3.0,
+    7.0
+  ],
+  "source_digests": [
+    "sha256:abc5bd85a26ff536c26408c91947457795bd76b2630de935a503fb67c52aa366"
+  ],
+  "version": "v0",
+  "work": 4
+}

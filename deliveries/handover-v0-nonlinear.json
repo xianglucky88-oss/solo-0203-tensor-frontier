@@ -1,0 +1,43 @@
+{
+  "geometry": {
+    "inputs": [
+      {
+        "axes": [
+          "s",
+          "k"
+        ],
+        "input_id": "A",
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "axes": [
+          "k"
+        ],
+        "input_id": "B",
+        "shape": [
+          2
+        ]
+      }
+    ],
+    "output": [
+      "s"
+    ]
+  },
+  "kind": "tensorfrontier.handover-archive/1",
+  "note": "two-input batch with shared axis k",
+  "order_id": "BATCH-NONLINEAR-002",
+  "plan_peak_slots": 2,
+  "published_values": [
+    210.0,
+    430.0
+  ],
+  "source_digests": [
+    "sha256:53d37ac037860a894ea71b3a29644679b2de4c21b1db09f00faab8f88e27e91c",
+    "sha256:a44a12282c74028dd375c864d7a71813826faeb85d5c38132ce7c4468c2498d7"
+  ],
+  "version": "v0",
+  "work": 4
+}

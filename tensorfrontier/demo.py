@@ -103,6 +103,11 @@ def main(flow):
         assert run(transpose, bind(transpose, 6)).tensor == permute(
             operands[0], ("k", "a")
         )
+    elif flow == "correction":
+        from .correction_scenario import run_demo
+
+        run_demo(verbose=True)
+        return
     else:
         raise ValueError(flow)
     print(
